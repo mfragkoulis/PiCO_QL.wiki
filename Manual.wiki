@@ -1,7 +1,7 @@
+#summary *The document consists the user manual reference for SQTL.*
 #labels Phase-Design,Phase-Deploy
-*The document consists the user manual reference for SQTL.*
 
-= Rationale =
+== Rationale ==
 
    At a time when various technologies and models are
    connected to offer what they do best, we argue that
@@ -11,7 +11,7 @@
    * show that faking is an enlighting alternative when possible
 
 
-= Generative programming  =
+== Generative programming  ==
 
    To match the template instantiations of user's
    containers, the library uses a generative
@@ -24,7 +24,7 @@
    those instantiations.
 
 
-= DSL =
+== DSL ==
 
    From this point on, the term structure will appear
    a lot. This term covers the following:
@@ -34,7 +34,7 @@
    separately but for brevity reasons, the term
    structure also implies pointers to structures.
 
-   == Mapping ==
+   === Mapping ===
    Prior to describing the building blocks of the DSL,
    it is important to establish the mapping between
    the C++ layer and the VT/SQL layer.
@@ -102,7 +102,7 @@
        * suffix the name of the column with _`_`ptr_ if the access path returns a pointer to the referenced structure (require a type handshake).
    # Users can specify queries in ordinary SQL syntax leveraging all SQL facilities that SQLite provides with one restriction. Due to the navigational nature of the underlying (C++) structures, VTs in a query have to be opened, that is ordered in the FROM clause, from the outside, i.e. surface, to the inside, i.e. embedded. Not doing so, will terminate the query with an illegal use error.
 
-   == Datatypes ==
+   === Datatypes ===
    Although SQTL does not use SQLIte3 for storing
    data, the VT create statements and the data
    manipulation in the query process has to be done
@@ -145,7 +145,7 @@
    The latter can be defined as STRING.
 
 
-   == Building blocks ==
+   === Building blocks ===
    The user description, as per the DSL, is a
    structured plain text description that contains
    three types of declarations,
@@ -201,7 +201,7 @@
    Columns in element definitions are separated by ','
    (comma).
 
-= Plug in process =
+== Plug in process ==
 
    After the writing of the description, users should
    be able to execute the ruby parser and generator
@@ -230,7 +230,7 @@
    scope to the original variable (see examples/).
 
 
-   == Compile options ==
+   === Compile options ===
    As can be seen in a number of examples located at
    the examples directory, the makefile makes
    available the options/flags RELEASE, DEBUG, TEST
@@ -265,7 +265,7 @@
    in a SEG_FAULT (see stl_test.c in examples/VRP/).
 
 
-= Using sqtl =
+== Using sqtl ==
 
    Executing in production mode (examples under
    RELEASE) effects in a new thread which opens port
