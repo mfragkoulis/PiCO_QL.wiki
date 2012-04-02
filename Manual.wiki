@@ -269,7 +269,7 @@
    i.e. ones that need code for type safety to have
    been generated (this is achieved by providing
    _typesafe_ as an argument to the ruby parser).
-   Those queries have to be placed in an *"#ifdef TYPESAFE"* block in
+   Those queries have to be placed in an *#ifdef TYPESAFE* block in
    _stl`_`test.c_, otherwise their execution will result
    in a SEG_FAULT (see stl_test.c in examples/VRP/).
 
