@@ -12,6 +12,7 @@
                          int main() {
                              vector<Car> cars;
                              car c1(plate, brand, model, color, horse_power);
+                             ...
                              cars.push_back(c1);
                              ...
                          }
@@ -28,18 +29,28 @@
 
                          CREATE TABLE AllCars WITH BASE = global_ptr_to_cars AS SELECT * FROM vector<Car>;
                      }}}
+   # Add the header file *`#`include stl`_`search.h* and the call to the library *int re = call_sqtl();* as in
+                     {{{
+                         #include <vector>
+                         #include "Car.h"
+                         #include "stl_search.h"
+
+                         using namespace std;
+
+                         extern vector<Car>* global_ptr_to_cars;
+
+                         int main() {
+                             vector<Car> cars;
+                             car c1(plate, brand, model, color, horse_power);
+                             ...
+                             cars.push_back(c1);
+                             ...
+                             global_ptr_to_cars = &cars;
+                         }
+                     }}}
    # Execute 
                      {{{
                          ruby generator.rb description.txt [typesafe]
-                     }}}
-   # Add 
-                     {{{
-                        #include stl_search.h 
-                     }}}
-in the application file(s)
-   # Add 
-                     {{{
-                         int re = call_sqtl();
                      }}}
    # Merge makefile.append with application makefile
    # Compile with
