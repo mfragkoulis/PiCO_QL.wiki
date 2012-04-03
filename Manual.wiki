@@ -29,7 +29,7 @@
 
                          CREATE TABLE AllCars WITH BASE = global_ptr_to_cars AS SELECT * FROM vector<Car>;
                      }}}
-   # Add the header file *`#`include stl`_`search.h* and the call to the library *int re = call_sqtl();* as in
+   # Add the header file *`#`include stl`_`search.h*, the call to the library *int re = call_sqtl();* and make the described data structure available to the library as in
                      {{{
                          #include <vector>
                          #include "Car.h"
@@ -56,7 +56,7 @@
    # Merge makefile.append with application makefile
    # Compile with
                      {{{
-                        make
+                         make
                      }}}
    # Execute and open browser at
                      {{{
