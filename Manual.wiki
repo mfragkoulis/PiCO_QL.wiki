@@ -27,7 +27,9 @@
                              power INT FROM horse_power
                          );
 
-                         CREATE TABLE AllCars WITH BASE = global_ptr_to_cars AS SELECT * FROM vector<Car>;
+                         CREATE TABLE AllCars 
+                         WITH BASE = global_ptr_to_cars AS 
+                         SELECT * FROM vector<Car>;
                      }}}
    # Add the header file *`#`include stl`_`search.h*, the call to the library *int re = call_sqtl();* and make the described data structure available to the library as in
                      {{{
@@ -242,9 +244,7 @@
             $SuperAccount,        // Element reuse
             type TEXT FROM type
             );
-         }}}
 
-         {{{
             CREATE TABLE Bank.Accounts
             WITH BASE=accounts
             AS SELECT * FROM vector<Account>;
