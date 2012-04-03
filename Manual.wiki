@@ -46,6 +46,7 @@
                              cars.push_back(c1);
                              ...
                              global_ptr_to_cars = &cars;
+                             int re = call_sqtl();
                          }
                      }}}
    # Execute 
