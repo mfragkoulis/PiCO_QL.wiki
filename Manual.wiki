@@ -58,7 +58,7 @@
                      {{{
                          make
                      }}}
-   # Execute and open browser at
+   # Execute application and open browser at
                      {{{
                          http://localhost:8080
                      }}}
