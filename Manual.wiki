@@ -16,7 +16,18 @@
                              ...
                          }
                      }}}
-   # Write description in DSL
+   # Describe the data structures using the DSL
+                     {{{
+                         CREATE ELEMENT TABLE Car (
+                             colPlate STRING FROM get_plate(),
+                             brandCol STRING FROM brand,
+                             col_model STRING FROM model,
+                             color STRING FROM color,
+                             power INT FROM horse_power
+                         );
+
+                         CREATE TABLE AllCars WITH BASE = global_ptr_to_cars AS SELECT * FROM vector<Car>;
+                     }}}
    # Execute 
                      {{{
                          ruby generator.rb description.txt [typesafe]
