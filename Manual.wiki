@@ -17,7 +17,7 @@
                              ...
                          }
                      }}}
-   # Describe the data structures using the DSL
+   # Describe the data structure(s) using the DSL
                      {{{
                          CREATE ELEMENT TABLE Car (
                              colPlate STRING FROM get_plate(),
