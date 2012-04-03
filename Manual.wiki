@@ -1,15 +1,31 @@
 #summary The document consists the user manual reference for SQTL.
 #labels Phase-Design,Phase-Deploy
 
-== Rationale ==
+== Quickstart ==
 
-   At a time when various technologies and models are
-   connected to offer what they do best, we argue that
-   this is not a one-way road.
-   This work is a proof of concept and attempts to:
-   * bring forward the advantages of uniform data management,
-   * show that faking is an enlighting alternative when possible
-
+   # Write description in DSL
+   # Execute 
+                     {{{
+                         ruby generator.rb description.txt [typesafe]
+                     }}}
+   # Add 
+                     {{{
+                        #include stl_search.h 
+                     }}}
+in the application file(s)
+   # Add 
+                     {{{
+                         int re = call_sqtl();
+                     }}}
+   # Merge makefile.append with application makefile
+   # Compile with
+                     {{{
+                        make
+                     }}}
+   # Execute and open browser at
+                     {{{
+                         http://localhost:8080
+                     }}}
 
 == Generative programming  ==
 
