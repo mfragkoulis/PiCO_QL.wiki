@@ -242,7 +242,7 @@
             $SuperAccount,        // Element reuse
             type TEXT FROM type
             );
-        }}}
+         }}}
 
          {{{
             CREATE TABLE Bank.Accounts
