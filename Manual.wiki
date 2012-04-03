@@ -2,7 +2,20 @@
 #labels Phase-Design,Phase-Deploy
 
 == Quickstart ==
+   For
+                     {{{
+                         #include <vector>
+                         #include "Car.h"
 
+                         using namespace std;
+
+                         int main() {
+                             vector<Car> cars;
+                             car c1(plate, brand, model, color, horse_power);
+                             cars.push_back(c1);
+                             ...
+                         }
+                     }}}
    # Write description in DSL
    # Execute 
                      {{{
