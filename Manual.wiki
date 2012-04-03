@@ -52,6 +52,8 @@
    # Execute 
                      {{{
                          ruby generator.rb description.txt [typesafe]
+                         -> Created/updated stl_search.cpp .
+                         -> Created/updated makefile.append .
                      }}}
    # Merge makefile.append with application makefile
    # Compile with
