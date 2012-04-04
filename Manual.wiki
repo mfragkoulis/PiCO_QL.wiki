@@ -154,12 +154,12 @@
    # Users should not plan for the special _base_ column, it is auto-generated.
    # Columns that reference another VT should:
        * have INT data type
-       * include the name and access path to the referenced virtual table as per the syntax 
+       * include the name and access path to the referenced virtual table as per the available syntaxes
                    {{{
 
-                      FROM TABLE <embedded`_`VT`_`name> WITH BASE=<access`_`path>      #Typesafe syntax
+                      FROM TABLE <embedded_VT_name> WITH BASE=<access_path>      #Typesafe syntax
 
-                      FROM <access`_`path>       # No type guarding
+                      FROM <access_path>       # No type guarding
 
                    }}}
        * suffix the name of the column with _`_`ptr_ if the access path returns a pointer to the referenced structure (require a type handshake).
