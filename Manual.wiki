@@ -156,7 +156,9 @@
        * have INT data type
        * include the name and access path to the referenced virtual table as per the syntax 
 
-                      FROM TABLE <embedded`_`VT`_`name> WITH BASE=<access`_`path> if typesafety is desired and
+                      FROM TABLE <embedded`_`VT`_`name> WITH BASE=<access`_`path> 
+
+if typesafety is desired and
 
                       FROM <access`_`path> if typesafety is not desired
 
