@@ -85,7 +85,7 @@
    From this point on, the term structure will appear
    a lot. This term covers the following:
    * object instance
-   * container instance as per the SGI concept
+   * container instance as per the SGI `ForwardContainer` and `ForwardIterator` concepts
    Additionally, although it should be mentioned
    separately but for brevity reasons, the term
    structure also implies pointers to structures.
@@ -118,7 +118,7 @@
    rules to decompose their C++ structures.
    If the structure registered with SQTL:
    * contains a pointer to a structure, the latter should become a separate VT.
-   * contains an STL container instance, the latter should become a separate VT.
+   * contains a container instance, the latter should become a separate VT.
    The style is familiar because it resembles
    the normalisation process of relational schema
    creation.
