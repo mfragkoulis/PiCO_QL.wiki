@@ -212,7 +212,7 @@
    The user description, as per the DSL, is a
    structured plain text description that contains
    three types of declarations,
-    * the include header files for application software classes involved and utilised STL containers,
+    * the include header files for application software classes involved and utilised containers,
     * element definitions and
     * table declarations.
 
