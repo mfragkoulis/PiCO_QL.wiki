@@ -157,7 +157,7 @@
        * include the name and access path to the referenced virtual table as per the available syntaxes
                    {{{
 
-                      FROM TABLE <embedded_VT_name> WITH BASE = <access_path>      #Typesafe syntax
+                      FROM TABLE <embedded_VT_name> WITH BASE = <access_path>      # Typesafe syntax
 
                       FROM <access_path>       # No type guarding
 
