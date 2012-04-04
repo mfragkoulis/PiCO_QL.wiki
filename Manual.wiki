@@ -155,13 +155,12 @@
    # Columns that reference another VT should:
        * have INT data type
        * include the name and access path to the referenced virtual table as per the syntax 
-
-                      FROM TABLE <embedded`_`VT`_`name> WITH BASE=<access`_`path> 
-
-if typesafety is desired and
-
+                   {{{
+                      # Typesafe syntax
+                      FROM TABLE <embedded`_`VT`_`name> WITH BASE=<access`_`path>
+                      # No type guarding
                       FROM <access`_`path> if typesafety is not desired
-
+                   }}}
        * suffix the name of the column with _`_`ptr_ if the access path returns a pointer to the referenced structure (require a type handshake).
    # Users can specify queries in ordinary SQL syntax leveraging all SQL facilities that SQLite provides with one restriction. Due to the navigational nature of the underlying (C++) structures, VTs in a query have to be opened, that is ordered in the FROM clause, from the outside, i.e. surface, to the inside, i.e. embedded. Not doing so, will terminate the query with an illegal use error.
 
