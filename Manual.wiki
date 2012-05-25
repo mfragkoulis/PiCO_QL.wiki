@@ -32,7 +32,7 @@ the required definitions would be the following:
 5. Add the header file '''#include stl_search.h''' and the call to the library '''int re = call_sqtl();''' into a convenient place of the source code file, where your object collections are located, and make the described collection(s) available to the library as in:
  <nowiki>                        #include <vector>
                          #include "Car.h"
-                         #include "stl_search.h"
+                         #include "stl_search.h"              // Include library header file.
                          using namespace std;
                          extern vector<Car>* global_ptr_to_cars;
                          int main() {
@@ -41,8 +41,8 @@ the required definitions would be the following:
                              ...
                              cars.push_back(c1);
                              ...
-                             global_ptr_to_cars = &cars;
-                             int re = call_sqtl();
+                             global_ptr_to_cars = &cars;     // Make available the collection.   
+                             int re = call_sqtl();           // Call the library.
                          }</nowiki>
 
 6. Execute:
