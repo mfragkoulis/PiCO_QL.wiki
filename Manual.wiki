@@ -1,5 +1,11 @@
 == Quickstart ==
-For
+1. Download the project's source code tree, e.g. '''git clone git@github.com:mfragkoulis/PiCO_QL.git'''
+
+2. Navigate and enter to the downloaded directory ''PiCO_QL''.
+
+3. Copy the contents of the ''src/'' source code folder in your application's source code folder, where the  C++ object collections of interest are located.
+
+4. Describe the collection(s) using the DSL, e.g. for the simple C++ source code provided below:
  <nowiki>                       #include <vector>
                         #include "Car.h"
                         using namespace std;
@@ -11,7 +17,7 @@ For
                             ...
                         }</nowiki>
 
-1. Describe the data structure(s) using the DSL 
+the required definitions would be the following:
  <nowiki>                        CREATE ELEMENT TABLE Car (
                              colPlate STRING FROM get_plate(),
                              brandCol STRING FROM brand,
@@ -23,7 +29,7 @@ For
                          CREATE TABLE AllCars 
                          WITH BASE = global_ptr_to_cars AS 
                          SELECT * FROM vector<Car>;</nowiki>
-2. Add the header file '''#include stl_search.h''', the call to the library '''int re = call_sqtl();''' and make the described data structure available to the library as in
+5. Add the header file '''#include stl_search.h''' and the call to the library '''int re = call_sqtl();''' into a convenient place of the source code file, where your object collections are located, and make the described collection(s) available to the library as in:
  <nowiki>                        #include <vector>
                          #include "Car.h"
                          #include "stl_search.h"
@@ -39,17 +45,31 @@ For
                              int re = call_sqtl();
                          }</nowiki>
 
-3. Execute
+6. Execute:
  <nowiki>                        ruby generator.rb description.txt [typesafe]
                          -> Created/updated stl_search.cpp .
                          -> Created/updated makefile.append .</nowiki>
 
-4. Merge makefile.append with application makefile
+7. The generated file Makefile.append consists a guideline for modifying your application's makefile to compile with the PiCO QL library. There are three actions that need to be settled (shortened example follows).
+* Copy the targets and dependencies for the library's source code files from ''makefile.append'' to your application's makefile (the last five lines in the example below).
+* Embed the dependencies and recipe aimed for the linker from ''makefile.append'' to your application's makefile (the first three lines in the example below).
+* Include ''stl_search.h'' in the dependencies of the makefile target that matches the above mentioned modified source code file (see the fourth line in the example below).
+ <nowiki>           1            OBJ=main.o stl_search.o stl_to_sql.o user_functions.o workers.o stl_test.o
+            2            executable: $(OBJ)
+            3                    $(CXX) -lswill -lsqlite3 $(CXXFLAGS) $(OBJ) -o $@
+            4            main.o: main.cpp Car.h stl_search.h
+            5            Car.o: Car.cpp Car.h
+            6            stl_search.o: stl_search.cpp stl_search.h user_functions.h workers.h
+            7            stl_to_sql.o: stl_to_sql.c stl_to_sql.h stl_search.h
+            8            user_functions.o: user_functions.c user_functions.h stl_test.h
+            9            workers.o: workers.cpp workers.h stl_search.h
+           10            stl_test.o: stl_test.c stl_test.h</nowiki>
 
-5. Compile with
+
+8. Compile with:
  <nowiki>                        make</nowiki>
 
-6. Execute application and open browser at
+9. Execute application and open browser at:
  <nowiki>                        http://localhost:8080</nowiki>
 
 == Generative programming  ==
