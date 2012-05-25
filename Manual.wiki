@@ -1,6 +1,3 @@
-#summary The document consists the user manual reference for SQTL.
-#labels Phase-Design,Phase-Deploy
-
 == Quickstart ==
 For
  <nowiki>                       #include <vector>
