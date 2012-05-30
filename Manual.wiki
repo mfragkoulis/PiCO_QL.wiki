@@ -30,9 +30,11 @@ the required definitions would be the following:
                              power INT FROM horse_power
                          );
 
-                         CREATE TABLE AllCars 
+                         CREATE TABLE CarsDB.AllCars
                          WITH BASE = global_ptr_to_cars AS 
                          SELECT * FROM vector<Car>*;</nowiki>
+According to the latter definition, virtual table AllCars will belong to database CarsDB. This is only a representation, i.e. a virtual table. Only the table schema will be stored and no physical storage will ever be occupied.
+
 5. Add the header file '''#include stl_search.h''' and the call to the library '''int re = call_pico_ql();''' into a convenient place of the source code file, where your object collections are located, and make the described collection(s) available to the library as in:
  <nowiki>                        #include <vector>
                          #include "Car.h"
