@@ -62,7 +62,7 @@ According to the latter definition, virtual table AllCars will belong to databas
 * Copy the targets and dependencies for the library's source code files from ''makefile.append'' to your application's makefile (the last five lines in the example below).
 * Embed the dependencies and recipe aimed for the linker from ''makefile.append'' to your application's makefile (the first three lines in the example below).
 * Include ''stl_search.h'' in the dependencies of the makefile target that matches the above mentioned modified source code file (see the fourth line in the example below).
- <nowiki>           1            OBJ=main.o stl_search.o stl_to_sql.o user_functions.o workers.o stl_test.o
+ <nowiki>           1            OBJ=main.o Car.o stl_search.o stl_to_sql.o user_functions.o workers.o stl_test.o
             2            executable: $(OBJ)
             3                    $(CXX) -lswill -lsqlite3 $(CXXFLAGS) $(OBJ) -o $@
             4            main.o: main.cpp Car.h stl_search.h
