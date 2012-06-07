@@ -175,13 +175,13 @@ After the writing of the description, users should be able to execute the ruby p
 
 would generate two files, ''stl_search.cpp'' and ''makefile.append'' to merge with the application's makefile. As a last action, users should add the ''stl_search.h'' header file to the file where the library will be called from, add the line 
 
-            void register_pico_ql(void *datastructure, const char *ds_name) 
+            void register_pico_ql(void *data_structure, const char *ds_name) 
 
 for each data structure users want to represent as a virtual table and initiate the library by adding the call:
 
             int re = call_pico_ql();   
 
-That's it. '''void *datastructure''' is a pointer to a described C++ data structure and '''const char *ds_name''' is a name for the data structure that has to be identical to the variable name used in the DSL description (WITH BASE = ds_name). The definition will be generated in the ''stl_search.cpp''.
+That's it. '''void *data_structure''' is a pointer to a described C++ data structure and '''const char *ds_name''' is a name for the data structure that has to be identical to the variable name used in the DSL description (WITH BASE = ds_name). The definition will be generated in the ''stl_search.cpp''.
 
 === Compile options ===
 As can be seen in a number of examples located at the examples directory, the makefile makes available the options/flags RELEASE, DEBUG, TEST TYPESAFE, SEED and CLEAN. Except for the DEBUG flag, which corresponds to DEBUG switches all over the C/C++ source code and the TEST option which switches to TEST mode (explanation follows), the rest have limited applicability in the examples provided. The RELEASE option sets up optimisation flags and no debug checks. The DEBUG option (default) sets up a number of compile debug flags including the TEST option and instead of starting the local server, prints state information and executes the test queries it finds in ''stl_test.c''. Accordingly, it writes the results in a file called ''test_current.txt'' and calls a small, simple script (diff_test.sh) which compares the latter with ''test_success.txt''. The SEED option copies the results from ''test_current.txt'' to ''test_success.txt''. The CLEAN option cleans unnecessary files. The TYPESAFE flag only has meaning with the DEBUG flag. It should be set for safely executing queries, i.e. ones that need code for type safety to have been generated (this is achieved by providing ''typesafe'' as an argument to the ruby parser). Those queries have to be placed in an '''#ifdef TYPESAFE''' block in ''stl_test.c'', otherwise their execution will result in a SEG_FAULT (see ''stl_test.c'' in ''examples/VRP/'').
