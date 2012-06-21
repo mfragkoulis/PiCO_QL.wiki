@@ -49,7 +49,8 @@ According to the latter definition, virtual table AllCars will belong to databas
                              pico_ql_register(&cars, "cars");     /* Export the collection and register it   
                                                                    * with the library.
                                                                    */
-                             while (pico_ql_serve()) {};           // Start the query interface.
+                             while (pico_ql_serve())            // Start the query interface.
+
                          }</nowiki>
 
 6. Execute:
