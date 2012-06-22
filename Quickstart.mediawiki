@@ -79,7 +79,7 @@ According to the latter definition, virtual table AllCars will belong to databas
 
 8. Compile with:
  <nowiki>                        make </nowiki>
-For a complete list see [[Manual#Compile options|Compile options]]. 
+For a complete list see [[Plug in process#Compile options|Compile options]]. 
 
 9. Execute application and open browser at:
  <nowiki>                        http://localhost:8080</nowiki>
