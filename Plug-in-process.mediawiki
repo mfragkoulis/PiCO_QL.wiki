@@ -1,4 +1,3 @@
-== Plug in process ==
 After the writing of the description, users should be able to execute the ruby parser and generator successfully. This can be found in the src/ directory as ''pico_ql_generator.rb'' and takes at most three arguments, the file where the description resides and, optionally, the option ''typesafe'' which instructs the generator to generate code for type safety and the option ''debug'' which prints debug information. In UNIX like systems, typing 
 
             ruby pico_ql_generator.rb pico_ql_dsl.sql typesafe
@@ -14,7 +13,7 @@ for each data structure users want to represent as a virtual table and initiate 
 That's it. '''void *data_structure''' is a pointer to a described C++ data structure and '''const char *ds_name''' is a name for the data structure that has to be identical to the variable name used in the DSL description (WITH BASE = ds_name). The definition will be generated in the ''pico_ql_search.cpp''.
 
 
-=== Compile options ===
+== Compile options ==
 The flags PICO_QL_DEBUG, PICO_QL_TEST, PICO_QL_TYPESAFE and PICO_QL_SINGLE_THREADED configure the source code. 
 
 * PICO_QL_DEBUG corresponds to debug switches all over the C/C++ source code.
