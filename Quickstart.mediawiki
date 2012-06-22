@@ -1,4 +1,3 @@
-== Quickstart ==
 1. Download the project's source code tree, e.g. '''git clone git@github.com:mfragkoulis/PiCO_QL.git'''
 
 2. Navigate and enter to the downloaded directory ''PiCO_QL''.
