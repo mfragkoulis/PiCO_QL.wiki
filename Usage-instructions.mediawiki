@@ -1,0 +1,2 @@
+== Using PiCO QL ==
+In production mode PICO QL opens port ''8080'' at ''localhost'' where the local server is listening for query requests. Opening a browser at this address reveals the query interface.
