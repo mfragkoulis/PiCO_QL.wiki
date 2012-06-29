@@ -66,7 +66,7 @@ The user description, as per the DSL, is a structured plain text description tha
 * element definitions and
 * table declarations.
 
-Element definitions resemble class declarations in an even more imperative style. They include the element's name and its attributes, where attribute information includes data type, name and access path. e.g.
+Element definitions resemble class declarations in an even more imperative style. They include the element's name and its attributes, where attribute information includes name, data type and access path. e.g.
  <nowiki>           CREATE ELEMENT TABLE SuperAccount (
             balance DOUBLE FROM get_balance(),
             account_no TEXT FROM get_account_no(),
