@@ -10,7 +10,9 @@
 ```c
              /* pico_ql_procfs.c */
              #include <linux/sched.h>
+             sqlite3 *db;
              pico_ql_register(&init_task, "processes");
+             output = pico_ql_serve(db);
 ```
 
 3. PiCO QL uses a relational representation to represent data structures. A part of the relational representation for data structures representing processes is presented here. Each column is composed of: 
@@ -51,13 +53,6 @@ Each point in this section explains the corresponding point of the [[Fast-track-
 
 2. '''pico_ql_serve(sqlite3 *db)''' registers the virtual tables with SQLite and starts the query library service. This has been taken care of. You can also browse the code at '''pico_ql_procfs.c'''
 
-```c
-             /* pico_ql_procfs.c */
-             #include <linux/sched.h>
-             sqlite3 *db;
-             pico_ql_register(&init_task, "processes");
-             output = pico_ql_serve(db);
-```
 
 3. A reasonable question following from the previous point would be what is the meaning of '''"processes"'''. PiCO QL requires a convention to match a data structure with its relational representation so that a fitting virtual table can be generated and so that queries that regard the virtual table map to the matched data structure.
 
