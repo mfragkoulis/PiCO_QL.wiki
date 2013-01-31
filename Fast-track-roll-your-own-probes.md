@@ -1,3 +1,4 @@
+
 == Quickstart ==
 
 1. Choose your source. First class example: the list of processes.
@@ -30,3 +31,23 @@ pico_ql_serve(sqlite3 *db) registers the virtual tables with SQLite and starts t
                        cred_uid INT FROM cred->uid,
                        cred_gid INT FROM cred->gid
                   )</nowiki>
+
+4. Finally, a virtual table requires information about the mapped data structure, essentially its programming language type and if it is a multi-element data structure like an array or a linked list a way for traversing it. To provide this information for the list of processes we would write:
+
+<nowiki>                  CREATE VIRTUAL TABLE Process_VT
+                  USING STRUCT VIEW Process_SV
+                  WITH REGISTERED C NAME processes
+                  WITH REGISTERED C TYPE struct task_struct *
+                  USING LOOP list_for_each_entry_rcu(iter, &base->tasks, tasks)</nowiki>
+
+The USING LOOP directive leverages a defined macro of the Linux kernel (<linux/list.h></linux/list.h>) for traversing Linux kernel's extensively used linked lists. PiCO QL evaluates it by substituting references to base with an appropriate variable instantiation; references to iter denote the iterator. The virtual table definition links all essential elements for a working virtual table.
+
+5. All struct view and virtual table definitions are located in pico_ql_dsl.sql. As an exercise try to add a column to the process virtual table, which is already represented. Then you can re-compile the module to include the newly-added column and load the module to use the column in SQL queries. Here are available Usage instructions. 
+
+Happy hacking!
+
+== More advanced probes ==
+
+== Even more advanced probes ==
+
+=== Performance counters ===
