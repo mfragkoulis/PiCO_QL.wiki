@@ -15,10 +15,12 @@
              output = pico_ql_serve(db);
 ```
 
-3. PiCO QL uses a relational representation to represent data structures. The relational representation for data structures representing processes is presented [https://gist.github.com/4687499 here]. Each column is composed of: 
+3. PiCO QL uses a relational representation to represent data structures. The relational representation essentially describes a virtual table, that is its columns. Each column is composed of: 
 * the column's name 
 * the column's type 
 * the column's access path, that is how the column will be retrieved.
+The relational representation for data structures representing processes is presented [https://gist.github.com/4687499 here].
+
 
 4. Finally, a virtual table requires information about the mapped data structure, that is:
 * the identifier provided to '''pico_ql_register()''' ('''C NAME''')
