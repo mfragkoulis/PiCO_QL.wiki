@@ -5,7 +5,7 @@
              extern struct task_struct init_task;
 ```
 
-2. Tracking data structures only has to happen once. PiCO QL uses '''pico_ql_register(void *, const char *)''' to keep a reference for each data structure. This is carried out at the module's initialization routines ('''init_sqlite3()''') located in [https://github.com/mfragkoulis/PiCO_QL/blob/client-server/src/GNU-Linux/server/pico_ql_procfs.c#L206 pico_ql_procfs.c]. To track a kernel data structure simply add a call to '''pico_ql_register()''' including as arguments the data structure's reference and an identifier for mapping it to a relational representation.
+2. Tracking data structures only has to happen once. PiCO QL uses '''pico_ql_register(void *, const char *)''' to keep a reference for each data structure. This is carried out at the module's initialization routines specifically at '''init_sqlite3()''') located in [https://github.com/mfragkoulis/PiCO_QL/blob/client-server/src/GNU-Linux/server/pico_ql_procfs.c#L206 pico_ql_procfs.c]. To track a kernel data structure simply add a call to '''pico_ql_register()''' including as arguments the data structure's reference and an identifier for mapping it to a relational representation.
 
 ```c
              /* pico_ql_procfs.c */
