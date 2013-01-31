@@ -13,7 +13,7 @@
              pico_ql_register(&init_task, "processes");
 ```
 
-3. PiCO QL uses a relational representation to represent data structures. A part of the relational representation for process data structures is presented here.
+3. PiCO QL uses a relational representation to represent data structures. A part of the relational representation for process data structures is presented here. Each column is composed of the column's name, the column's type and the column's access path, that is how the column will be retrieved.
 
  <nowiki>           CREATE STRUCT VIEW Process_SV (
                name TEXT FROM comm,
