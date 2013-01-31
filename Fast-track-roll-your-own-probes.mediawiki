@@ -26,7 +26,7 @@ The relational representation for data structures representing processes is pres
 * the identifier provided to '''pico_ql_register()''' ('''C NAME''')
 * the data structure's programming language type ('''CTYPE''')
 * a way for traversing the data structure, if it is a multi-element data structure like an array or a linked list. ('''USING LOOP''')
-This information with a virtual table description (see previous point) through the '''USING STRUCT VIEW''' clause. This way a data structure type maps to a relational representation.
+This information is combined with a virtual table description (see previous point) through the '''USING STRUCT VIEW''' clause. This way a data structure type maps to a relational representation.
 
 To provide this information for the list of processes we would write:
 
