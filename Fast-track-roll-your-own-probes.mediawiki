@@ -63,7 +63,7 @@ Each point in this section explains the corresponding point of the [[Fast-track-
 
 4. The '''USING LOOP''' directive in this case leverages a defined macro of the Linux kernel ('''<nowiki><linux/list.h></nowiki>''') for traversing Linux kernel's extensively used linked lists. PiCO QL evaluates the '''USING LOOP''' by substituting references to base with an appropriate variable instantiation; references to iter denote the iterator. The virtual table definition links all essential elements for a working virtual table.
 
-5. It is almost definite that you would find everything you need in '''pico_ql_dsl''' in order to extend the relational representation. There are many worked examples there both simple and advanced. An additional aid regards [[DSL#wiki-Datatypes|acceptable datatypes]].
+5. It is almost definite that you would find everything you need in [https://github.com/mfragkoulis/PiCO_QL/blob/client-server/src/GNU-Linux/server/pico_ql_dsl.sql pico_ql_dsl.sql] in order to extend the relational representation. There are many worked examples there both simple and advanced. An additional aid regards [[DSL#wiki-Datatypes|acceptable datatypes]].
 
 == More advanced probes ==
 
