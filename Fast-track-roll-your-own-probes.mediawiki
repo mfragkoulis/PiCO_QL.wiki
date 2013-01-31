@@ -63,7 +63,13 @@ The Linux kernel exports data structures with caution. Hence, it might be the ca
 * Register the exported data structure, if it meets your purpose, and represent the associations between data structures in the path until you reach your data structure.
 
 === Representing associations ===
-This alternative introduces the link that allows representing an arbitrary graph of data structures through relational representations.
+This alternative introduces the link that allows representing an arbitrary graph of data structures through relational representations. 
+
+Associations include '''has-a''' associations and '''many-to-many''' associations between data structures. To the best of our knowledge a number of many-many associations exist in the kernel, like the association between processes and shared memory segments, but they are not navigable from both sides. In the unlikely event that the kernel introduces such associations, our method can represent them.
+
+'''has-a''' associations are of two types: '''has-one''', where a
+data structure has an one-to-one association with another data structure or reference to data structure, and '''has-many''', where a data structure has an one-to-many association with another data structure or reference to data structure.
+'''has-one''' associations include in-built primitive values, references to primitives, data structures and references to data structures. These are represented as attributes in a virtual table that stands for the containing data structure. Alternatively, an associated virtual table can be used to stand for has-one associations identically to the representation of has-many associations. '''has-many''' associations are represented by an associated table that corresponds to the set of contained data structures. Although the associated table’s schema is static, ''the contents of the associated table are specific to the containing data structure instance: for each instance of the containing instance we have distinct contents''.
 
 == Even more advanced probes ==
 
