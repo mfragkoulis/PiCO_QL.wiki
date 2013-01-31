@@ -1,4 +1,4 @@
-Welcome to the PiCO_QL wiki!
+Welcome to the PiCO QL LKM wiki!
 
 Currently the wiki hosts: 
 
