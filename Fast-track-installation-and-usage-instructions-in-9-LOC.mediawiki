@@ -1,0 +1,49 @@
+1. Download the project's source code tree by executing
+
+                 git clone -b client-server git@github.com:mfragkoulis/PiCO_QL.git 
+
+or to also get PiCO QL user-space for C/C++ applications execute
+
+                 git clone git@github.com:mfragkoulis/PiCO_QL.git
+
+2. Navigate to the downloaded directory; then 
+
+                 cd PiCO_QL/src/GNU-Linux/server/ 
+
+where the PiCO QL LKM's source code is located.
+
+3. Only the first time type 
+
+                 sudo make prep
+
+to copy header file placeholders that PiCO QL requires in the central catalogue.
+
+4. You can build the module by typing
+
+                 make
+
+and clean compilation artifacts by typing
+
+                 make clean
+
+5. To load the module type
+
+                 sudo insmod ./picoQL.ko
+
+6. You can verify that the module is loaded by typing
+
+                 grep 'picoQL' /proc/modules
+
+7. Entering an SQL query is as easy as
+
+                 sudo echo "SELECT * FROM SQLITE_MASTER;" > /proc/picoQL
+
+8. To retrieve the query's result set, type
+
+                 sudo cat /proc/picoQL
+
+This query will return the virtual database schema.
+
+9. To unload the module simply type
+
+                 sudo rmmod picoQL
