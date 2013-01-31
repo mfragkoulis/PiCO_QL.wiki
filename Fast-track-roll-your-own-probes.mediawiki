@@ -39,7 +39,7 @@ To provide this information for the list of processes we would write:
               WITH REGISTERED C TYPE struct task_struct *
               USING LOOP list_for_each_entry_rcu(iter, &base->tasks, tasks)</nowiki>
 
-5. All struct view and virtual table definitions are located in [https://github.com/mfragkoulis/PiCO_QL/blob/client-server/src/GNU-Linux/server/pico_ql_dsl.sql pico_ql_dsl.sql]. As an exercise try to add a column to the process virtual table, which is already represented. Then you can re-compile the module to include the newly-added column and load the module to use the column in SQL queries. [[Fast-track-installation-and-usage-instructions-in-9-LOC#top|Usage instructions]] available.
+5. All struct view and virtual table definitions are located in [https://github.com/mfragkoulis/PiCO_QL/blob/client-server/src/GNU-Linux/server/pico_ql_dsl.sql pico_ql_dsl.sql]. All '''pico_ql_register()''' calls are located in [https://github.com/mfragkoulis/PiCO_QL/blob/client-server/src/GNU-Linux/server/pico_ql_procfs.c#L206 pico_ql_procfs.c:init_sqlite3()]. These are the places of interest for creating probes. As an exercise try to add a column to the process virtual table, which is already represented. Then you can re-compile the module to include the newly-added column and load the module to use the column in SQL queries. [[Fast-track-installation-and-usage-instructions-in-9-LOC#top|Usage instructions]] available.
 
 Happy hacking!
 
