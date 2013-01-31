@@ -46,7 +46,7 @@ Each point in this section explains the corresponding point of the [[Fast-track-
 
 1. An observation: since PiCO QL is a loadable kernel module it has direct access to the Linux kernel's exported data structures from the module's routines. All that is required is to include the data structure's header file.
 
-2. '''pico_ql_serve(sqlite3 *db)''' registers the virtual tables with SQLite and starts the query library service. This has been taken care of. You can also browse the code at [https://github.com/mfragkoulis/PiCO_QL/blob/client-server/src/GNU-Linux/server/pico_ql_procfs.c#L206 pico_ql_procfs.c].
+2. '''pico_ql_serve(sqlite3 *db)''' registers the virtual tables with SQLite and starts the query library service. This has been taken care of. You can also browse the code at [https://github.com/mfragkoulis/PiCO_QL/blob/client-server/src/GNU-Linux/server/pico_ql_procfs.c#L206 pico_ql_procfs.c:init_sqlite3(sqlite3 *db)].
 
 
 3. A reasonable question following from the previous point would be what is the meaning of '''"processes"'''. PiCO QL requires a convention to match a data structure with its relational representation so that a fitting virtual table can be generated and so that queries that regard the virtual table map to the matched data structure.
