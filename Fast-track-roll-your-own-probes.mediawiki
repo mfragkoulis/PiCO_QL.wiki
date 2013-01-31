@@ -1,5 +1,5 @@
 == Quickstart ==
-1. Choose your target data structures. First class example: the list of processes.
+1. Choose your target data structures. First class example: the list of processes. A data structure of type '''struct task struct''' models a process. '''init task''' is the head of the process list initialized by the system at boot time.
 ```c
              /* from <linux/sched.h> */
              extern struct task_struct init_task;
