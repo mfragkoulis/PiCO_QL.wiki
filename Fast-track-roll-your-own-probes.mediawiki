@@ -23,7 +23,7 @@ Two observations:
 pico_ql_serve(sqlite3 *db) registers the virtual tables with SQLite and starts the query library service. Nothing to do about the query service that is. You can also browse the code at pico_ql_procfs.c
 3. A reasonable question following from the previous point would be what is the meaning of "processes". PiCO QL requires a convention to match a data structure with its relational representation so that a fitting virtual table can be generated and so that queries that regard the virtual table map to the matched data structure. A part of the relational representation for process data structures is presented here.
 
-<nowiki>          CREATE STRUCT VIEW Process_SV (
+ <nowiki>          CREATE STRUCT VIEW Process_SV (
                        name TEXT FROM comm,
                        pid INT FROM pid,
                        tgid INT FROM tgid,
@@ -33,7 +33,7 @@ pico_ql_serve(sqlite3 *db) registers the virtual tables with SQLite and starts t
 
 4. Finally, a virtual table requires information about the mapped data structure, essentially its programming language type and if it is a multi-element data structure like an array or a linked list a way for traversing it. To provide this information for the list of processes we would write:
 
-<nowiki>                  CREATE VIRTUAL TABLE Process_VT
+ <nowiki>                  CREATE VIRTUAL TABLE Process_VT
                   USING STRUCT VIEW Process_SV
                   WITH REGISTERED C NAME processes
                   WITH REGISTERED C TYPE struct task_struct *
