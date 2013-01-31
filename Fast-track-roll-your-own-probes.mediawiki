@@ -1,11 +1,11 @@
 == Quickstart ==
-1. Choose your source. First class example: the list of processes.
+1. Choose your target data structures. First class example: the list of processes.
 ```c
              /* from <linux/sched.h> */
              extern struct task_struct init_task;
 ```
 
-2. Tracking data structures is lazy;PiCO QL keeps a single reference for each data structure at the module's initialization routine ('''init_module()'''). This is the purpose of '''pico_ql_register(void *, const char *)'''.
+2. Tracking data structures only has to happen once. PiCO QL uses '''pico_ql_register(void *, const char *)''' to keep a reference for each data structure. This is carried out at the module's initialization routine ('''init_module()''').
 
 ```c
              /* pico_ql_procfs.c */
@@ -13,7 +13,10 @@
              pico_ql_register(&init_task, "processes");
 ```
 
-3. PiCO QL uses a relational representation to represent data structures. A part of the relational representation for process data structures is presented here. Each column is composed of the column's name, the column's type and the column's access path, that is how the column will be retrieved.
+3. PiCO QL uses a relational representation to represent data structures. A part of the relational representation for data structures representing processes is presented here. Each column is composed of: 
+* the column's name 
+* the column's type 
+* the column's access path, that is how the column will be retrieved.
 
  <nowiki>           CREATE STRUCT VIEW Process_SV (
                name TEXT FROM comm,
@@ -23,7 +26,12 @@
                cred_gid INT FROM cred->gid
             )</nowiki>
 
-4. Finally, a virtual table requires information about the mapped data structure, essentially the identifier provided to '''pico_ql_register()''', its programming language type and if it is a multi-element data structure like an array or a linked list a way for traversing it. To provide this information for the list of processes we would write:
+4. Finally, a virtual table requires information about the mapped data structure, that is:
+* the identifier provided to '''pico_ql_register()''' ('''C NAME''')
+* the data structure's programming language type ('''CTYPE''')
+* a way for traversing the data structure, if it is a multi-element data structure like an array or a linked list. ('''USING LOOP''')
+
+To provide this information for the list of processes we would write:
 
  <nowiki>             CREATE VIRTUAL TABLE Process_VT
               USING STRUCT VIEW Process_SV
@@ -31,7 +39,7 @@
               WITH REGISTERED C TYPE struct task_struct *
               USING LOOP list_for_each_entry_rcu(iter, &base->tasks, tasks)</nowiki>
 
-5. All struct view and virtual table definitions are located in '''pico_ql_dsl.sql'''. As an exercise try to add a column to the process virtual table, which is already represented. Then you can re-compile the module to include the newly-added column and load the module to use the column in SQL queries. [[Fast-track-installation-and-usage-instructions-in-9-LOC#top|Usage instructions]] available.
+5. All struct view and virtual table definitions are located in [[https://github.com/mfragkoulis/PiCO_QL/blob/client-server/src/GNU-Linux/server/pico_ql_dsl.sql|pico_ql_dsl.sql]]. As an exercise try to add a column to the process virtual table, which is already represented. Then you can re-compile the module to include the newly-added column and load the module to use the column in SQL queries. [[Fast-track-installation-and-usage-instructions-in-9-LOC#top|Usage instructions]] available.
 
 Happy hacking!
 
@@ -39,11 +47,9 @@ Happy hacking!
 
 Each point in this section explains the corresponding point of the [[Fast-track-roll-your-own-probes#wiki-Quickstart|Quickstart]] section.
 
-1. Two observations:
-* Since PiCO QL is a loadable kernel module it has direct access to the Linux kernel's exported data structures from the module's routines.
-* All that is required is to include the data structure's header file.
+1. An observation: since PiCO QL is a loadable kernel module it has direct access to the Linux kernel's exported data structures from the module's routines. All that is required is to include the data structure's header file.
 
-2. '''pico_ql_serve(sqlite3 *db)''' registers the virtual tables with SQLite and starts the query library service. Nothing to do about the query service that is. You can also browse the code at '''pico_ql_procfs.c'''
+2. '''pico_ql_serve(sqlite3 *db)''' registers the virtual tables with SQLite and starts the query library service. This has been taken care of. You can also browse the code at '''pico_ql_procfs.c'''
 
 ```c
              /* pico_ql_procfs.c */
