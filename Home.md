@@ -2,10 +2,7 @@ Welcome to the PiCO_QL wiki!
 
 Currently the wiki hosts: 
 
-* α [[Quickstart]] tutorial
+* [[the-PiCO-QL-C/C++-app-tutorial|The PiCO QL C/C++ application tutorial]]
 
-* the PiCO_QL [[DSL]]
+* [[the-PiCO-QL-Linux-kernel-module-tutorial|The PiCO QL Linux kernel module tutorial]]
 
-* the [[Plug-in process]]
-
-* [[Usage instructions]]
