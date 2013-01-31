@@ -31,11 +31,13 @@
               WITH REGISTERED C TYPE struct task_struct *
               USING LOOP list_for_each_entry_rcu(iter, &base->tasks, tasks)</nowiki>
 
+5. All struct view and virtual table definitions are located in '''pico_ql_dsl.sql'''. As an exercise try to add a column to the process virtual table, which is already represented. Then you can re-compile the module to include the newly-added column and load the module to use the column in SQL queries. [[Fast-track-installation-and-usage-instructions-in-9-LOC#top|Usage instructions]] available.
+
 Happy hacking!
 
 == Quickstart explained ==
 
-Each point in this section explains the corresponding point of the Quickstart section.
+Each point in this section explains the corresponding point of the [[Fast-track-roll-your-own-probes#wiki-Quickstart|Quickstart]] section.
 
 1. Two observations:
 * Since PiCO QL is a loadable kernel module it has direct access to the Linux kernel's exported data structures from the module's routines.
@@ -55,7 +57,7 @@ Each point in this section explains the corresponding point of the Quickstart se
 
 4. The '''USING LOOP''' directive in this case leverages a defined macro of the Linux kernel ('''<nowiki><linux/list.h></nowiki>''') for traversing Linux kernel's extensively used linked lists. PiCO QL evaluates the '''USING LOOP''' by substituting references to base with an appropriate variable instantiation; references to iter denote the iterator. The virtual table definition links all essential elements for a working virtual table.
 
-5. All struct view and virtual table definitions are located in '''pico_ql_dsl.sql'''. As an exercise try to add a column to the process virtual table, which is already represented. Then you can re-compile the module to include the newly-added column and load the module to use the column in SQL queries. Usage instructions available. 
+5. It is almost definite that you would find everything you need in '''pico_ql_dsl''' in order to extend the relational representation. There are many worked examples there both simple and advanced. An additional aid regards [[DSL#wiki-Datatypes|acceptable datatypes]].
 
 == More advanced probes ==
 
