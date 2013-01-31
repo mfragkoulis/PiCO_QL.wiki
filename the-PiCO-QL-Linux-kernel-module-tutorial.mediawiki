@@ -2,4 +2,4 @@ Welcome to the PiCO QL LKM wiki!
 
 Currently the wiki hosts: 
 
-* α [[Fast-Track]] tutorial
+* α [[Fast-track-installation-and-usage-instructions-in-9-LOC|Fast track installation and usage instructions in 9 LOC]] tutorial
