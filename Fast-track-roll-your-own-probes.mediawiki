@@ -101,7 +101,7 @@ makes use of a Linux kernel built-in macro for traversing linked lists.
               WITH REGISTERED C TYPE struct task_struct *
               USING LOOP list_for_each_entry_rcu(iter, &base->tasks, tasks)</nowiki>
 
-If such a mechanism does not exist, user defined macros in a specific place of the DSL description re- served for C declarations may customize the loop variant by means of iterator methods ('''declare''', '''begin''', '''end''', '''advance''') as in the following example. The DSL parser will substitute references to '''base''', which abstracts the data structure instantiation, with an appropriate variable instance. References to '''iter''' are reserved and denote the iterator.
+If such a mechanism does not exist, user defined macros in a specific place of the DSL description reserved for C declarations may customize the loop variant by means of iterator methods ('''declare''', '''begin''', '''end''', '''advance''') as in the following example. The DSL parser will substitute references to '''base''', which abstracts the data structure instantiation, with an appropriate variable instance. References to '''iter''' are reserved and denote the iterator.
 
  <nowiki>             #define EFile_VT_decl(X) struct file *X; int bit = 0
               #define EFile_VT_begin(X, Y, Z)  (X) = (Y)[(Z)]
@@ -137,9 +137,8 @@ PiCO QL can instrument operating system performance counters like any other kern
                  OutRsts BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_OUTRSTS)
               )</nowiki>
 
-Consequently, performance counters are computed within '''snmp_fold_field()''' by supplying the array of counters and the offset of the specific counter in the array.
+Consequently, performance counters are computed within '''snmp_fold_field()''' by supplying the array of counters and the offset of the specific counter in the array. A number of notes follow.
 * Column access paths (what follows after the '''FROM''' clause) can take functions; the other way around is not always true, that is not all functions can sit in access paths. An example concerns functions that take as argument an instance except for the column's represented instance.
-* Function column access paths, where the column's represented instance is provided as an argument to the function, require tapping the overall access path. Remember a column's access path is a relative construct; it is meaningful only when the root access path is attached to it. For this reason, we employ the '''this'''
-magic word, used in many programming languages with similar semantics, to denote where the root access path should attach.
+* Function column access paths, where the column's represented instance is provided as an argument to the function, require tapping the overall access path. Remember a column's access path is a relative construct; it is meaningful only when the root access path is attached to it. For this reason, we employ the '''this''' magic word, used in many programming languages with similar semantics, to denote where the root access path should attach.
 * Except for '''this''', the access path remains as is. By introducing a cast before the '''this''' we can cast the complete access path to a preferred type.
 * Since kernel modules have access to the kernel's definitions we can even use the kernel's meaningful macros for expressing the offsets.
