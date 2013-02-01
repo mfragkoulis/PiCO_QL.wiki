@@ -28,7 +28,7 @@ and clean compilation artifacts by typing
 
 5. To load the module type
 
-                 sudo insmod ./picoQL.ko
+                 sudo insmod picoQL.ko
 
 6. You can verify that the module is loaded by typing
 
@@ -40,7 +40,7 @@ and clean compilation artifacts by typing
 
 8. To retrieve the query's result set, type
 
-                 sudo cat /proc/picoQL
+                 cat /proc/picoQL
 
 This query will return the virtual database schema.
 
