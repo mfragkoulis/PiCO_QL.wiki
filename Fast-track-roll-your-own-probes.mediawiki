@@ -85,5 +85,34 @@ For example, '''Figure 1''' shows the different representation alternatives for 
 '''Figure 1''' shows also the representation of has-many associations. In table '''Process VT''' foreign key column <nowiki>fs_fd_file_id</nowiki> identifies the set of files that a process retains open. A process’s open file information can be retrieved by specifying in a query a join to the file table ('''EFile VT'''). By specifying a join to the file table, an instantiation happens. The instantiation of the file table is process specific; it contains the open files of the current process only. For another process another instantiation would be created. Thus, multiple instances of '''EFile VT''' implicitly exist in the background as [https://github.com/mfragkoulis/PiCO_QL/blob/client-server/src/GNU-Linux/doc/figure1b.pdf Figure1(b)] shows.
 
 == Even more advanced probes ==
+We have described how we can track data structures, which form arbitrary graphs, through a relational representation of them and their associations. This can be satisfactory up to a level, but data structures can compose lists or arrays and require special operations for traversing them, other than a traditional for loop. For example, the Linux kernel indexes the set of open files for a process through a bit set. PiCO QL introduces [[https://github.com/mfragkoulis/PiCO_QL/wiki/Fast-track-roll-your-own-probes#Loop-variants|loop variants]] so that users can define their own customized loop variant for traversing a data structure.
+
+An important consideration for modern tools is to be able to leverage developments taking place in its environment. PiCO QL has strong characteristics for making the best out of existing kernel data sources. Data sources could mean operating system's [[https://github.com/mfragkoulis/PiCO_QL/wiki/Fast-track-roll-your-own-probes#wiki-Performance-counters|performance counters]] but also DTrace providers, which is a future work plan.
+
+=== Loop variants ===
+
+An interface is required for traversing data structures like arrays and linked lists to execute queries. The USING LOOP directive serves this cause. In PiCO QL, a container/iterator-based uniform abstraction is utilized that wraps diverse types of data structures. The following example (also mentioned in [[https://github.com/mfragkoulis/PiCO_QL/wiki/Fast-track-roll-your-own-probes#wiki-Quickstart|Quickstart]] makes use of a Linux kernel built-in macro for traversing linked lists. 
+
+ <nowiki>             CREATE VIRTUAL TABLE Process_VT
+              USING STRUCT VIEW Process_SV
+              WITH REGISTERED C NAME processes
+              WITH REGISTERED C TYPE struct task_struct *
+              USING LOOP list_for_each_entry_rcu(iter, &base->tasks, tasks)</nowiki>
+
+If such a mechanism does not exist, user defined macros in a specific place of the DSL description re- served for C declarations may customize the loop variant by means of iterator methods ('''declare''', '''begin''', '''end''', '''advance''') as in the following example. The DSL parser will substitute references to '''base''', which abstracts the data structure instantiation, with an appropriate variable instance. References to '''iter''' are reserved and denote the iterator.
+
+<wiki>            #define EFile_VT_decl(X) struct file *X; int bit = 0
+            #define EFile_VT_begin(X, Y, Z)  (X) = (Y)[(Z)]
+            #define EFile_VT_advance(X, Y, Z) EFile_VT_begin(X,Y,Z)
+
+            CREATE VIRTUAL TABLE EFile_VT 
+            USING STRUCT VIEW File_SV 
+            WITH REGISTERED C TYPE struct fdtable:struct file* 
+            USING LOOP for (
+              EFile_VT_begin(iter, base->fd, (bit = find_first_bit(
+                (unsigned long *)base->open_fds, base->max_fds))); 
+              bit < base->max_fds; 
+              EFile_VT_advance(iter, base->fd, (bit = find_next_bit( 
+                (unsigned long *)base->open_fds, base->max_fds, bit + 1)))</nowiki>
 
 === Performance counters ===
