@@ -103,7 +103,7 @@ makes use of a Linux kernel built-in macro for traversing linked lists.
 
 If such a mechanism does not exist, user defined macros in a specific place of the DSL description re- served for C declarations may customize the loop variant by means of iterator methods ('''declare''', '''begin''', '''end''', '''advance''') as in the following example. The DSL parser will substitute references to '''base''', which abstracts the data structure instantiation, with an appropriate variable instance. References to '''iter''' are reserved and denote the iterator.
 
-<wiki>            #define EFile_VT_decl(X) struct file *X; int bit = 0
+ <wiki>            #define EFile_VT_decl(X) struct file *X; int bit = 0
             #define EFile_VT_begin(X, Y, Z)  (X) = (Y)[(Z)]
             #define EFile_VT_advance(X, Y, Z) EFile_VT_begin(X,Y,Z)
 
