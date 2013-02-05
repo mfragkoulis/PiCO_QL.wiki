@@ -47,7 +47,7 @@ or you can try the web interface.
 This query will return the virtual database schema.
 
 9. It is possible to configure query output. Available options are:
-* No metadata -'''default'''-, that is no column names, no result set rows and no execution time reported. (''code'' '''100''')
+* No metadata -'''default'''-, that is no column names, no result set rows and no execution time reported. In other words, uniform output as Unix commands. (''code'' '''100''')
 * Metadata (''code'' '''111''')
 * Result set as plain text output -'''default'''- (''code'' '''10''')
 * Result set as HTML output (''code'' '''11''')
