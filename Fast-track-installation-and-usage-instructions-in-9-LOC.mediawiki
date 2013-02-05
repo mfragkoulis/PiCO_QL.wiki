@@ -63,4 +63,25 @@ First compile with:
                  sudo rmmod picoQL
 
 == Web interface ==
-etbvtet
+1. Having loaded the PiCO QL LKM, navigate to the client code as follows.
+
+                 cd PiCO_QL/src/GNU-Linux/client/ 
+
+2. Compile the web interface by typing
+
+                 make
+
+and clean compilation artifacts by typing
+
+                 make clean
+
+3. Start the web interface by typing
+
+                 ./picoQL-client
+
+4. Open your favorite browser and go to
+
+                 http://localhost:8080
+
+Once the web interface starts it configures the module to produce metadata and provide the result set as an HTML table. To facilitate querying, the query input page features the virtual table schema.
+
