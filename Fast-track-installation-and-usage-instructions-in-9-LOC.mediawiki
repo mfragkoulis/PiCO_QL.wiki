@@ -54,6 +54,10 @@ This query will return the virtual database schema.
 
                  ./picoQL_config_ioctl code
 
+First compile with:
+
+                 gcc -g picoQL_config_ioctl.c -o picoQL_config_ioctl
+
 10. To unload the module simply type
 
                  sudo rmmod picoQL
