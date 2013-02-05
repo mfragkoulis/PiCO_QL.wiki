@@ -52,7 +52,7 @@ This query will return the virtual database schema.
 * Result set as plain text output -'''default'''- (''code'' '''10''')
 * Result set as HTML output (''code'' '''11''')
 
-                 ./picoQL_config_ioctl ''code''
+                 ./picoQL_config_ioctl code
 
 10. To unload the module simply type
 
