@@ -38,7 +38,7 @@ and clean compilation artifacts by typing
 
                  echo "SELECT * FROM SQLITE_MASTER;" > /proc/picoQL
 
-or you can try the web interface.
+or you can try the [[Fast-track-installation-and-usage-instructions-in-9-LOC#wiki-Web-interface|web interface]].
 
 8. To retrieve the query's result set, type
 
@@ -61,3 +61,6 @@ First compile with:
 10. To unload the module simply type
 
                  sudo rmmod picoQL
+
+== Web interface ==
+etbvtet
