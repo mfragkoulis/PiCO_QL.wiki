@@ -36,7 +36,7 @@ and clean compilation artifacts by typing
 
 7. Entering an SQL query is as easy as
 
-                 sudo echo "SELECT * FROM SQLITE_MASTER;" > /proc/picoQL
+                 echo "SELECT * FROM SQLITE_MASTER;" > /proc/picoQL
 
 8. To retrieve the query's result set, type
 
