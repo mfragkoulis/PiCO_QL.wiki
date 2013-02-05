@@ -83,5 +83,5 @@ and clean compilation artifacts by typing
 
                  http://localhost:8080
 
-Once the web interface starts it configures the module to produce metadata and provide the result set as an HTML table. To facilitate querying, the query input page features the virtual table schema.
+Once the web interface starts it configures the module to produce metadata and provide the result set as an HTML table. To facilitate querying, the query input page features the current virtual table schema.
 
