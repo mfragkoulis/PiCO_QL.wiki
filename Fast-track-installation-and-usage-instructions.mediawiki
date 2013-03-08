@@ -1,14 +1,10 @@
 1. Download the project's source code tree by executing
 
-                 git clone -b client-server git@github.com:mfragkoulis/PiCO_QL.git 
-
-or to also get PiCO QL user-space for C/C++ applications execute
-
                  git clone git@github.com:mfragkoulis/PiCO_QL.git
 
 2. Navigate to the downloaded directory; then 
 
-                 cd PiCO_QL/src/GNU-Linux/server/ 
+                 cd PiCO_QL/src/Linux-kernel-mod/server/ 
 
 where the PiCO QL LKM's source code is located.
 
@@ -65,7 +61,7 @@ First compile with:
 == Web interface ==
 1. Having loaded the PiCO QL LKM, navigate to the client code as follows.
 
-                 cd PiCO_QL/src/GNU-Linux/client/ 
+                 cd PiCO_QL/src/Linux-kernel-mod/client/ 
 
 2. Compile the web interface by typing
 
