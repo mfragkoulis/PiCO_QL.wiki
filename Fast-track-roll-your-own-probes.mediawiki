@@ -5,7 +5,7 @@
              extern struct task_struct init_task;
 ```
 
-2. Tracking data structures only has to happen once. PiCO QL uses '''pico_ql_register(void *, const char *)''' to keep a reference for each data structure. This is carried out at the module's initialization routines specifically at '''init_sqlite3()''') located in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_procfs.c#L206 pico_ql_procfs.c]. To track a kernel data structure simply add a call to '''pico_ql_register()''' including as arguments the data structure's reference and an identifier for mapping it to a relational representation.
+2. Tracking data structures only has to happen once. PiCO QL uses '''pico_ql_register(void *, const char *)''' to keep a reference for each data structure. This is carried out at the module's initialization routines specifically at '''init_sqlite3()''') located in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_procfs.c#L187 pico_ql_procfs.c]. To track a kernel data structure simply add a call to '''pico_ql_register()''' including as arguments the data structure's reference and an identifier for mapping it to a relational representation.
 
 ```c
              /* pico_ql_procfs.c */
@@ -36,7 +36,7 @@ To provide this information for the list of processes we would write:
               WITH REGISTERED C TYPE struct task_struct *
               USING LOOP list_for_each_entry_rcu(iter, &base->tasks, tasks)</nowiki>
 
-5. All virtual table descriptions (struct view definitions) and virtual table definitions are located in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_dsl.sql pico_ql_dsl.sql]. All '''pico_ql_register()''' calls are located in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_procfs.c#L206 pico_ql_procfs.c:init_sqlite3()]. These are the places of interest for creating probes as described in this section. As an exercise try to add a column to the process virtual table ('''Process_VT'''), which is already represented. Then you can re-compile the module to include the newly-added column and load the module to use the column in SQL queries. [[Fast-track-installation-and-usage-instructions#top|Usage instructions]] available.
+5. All virtual table descriptions (struct view definitions) and virtual table definitions are located in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_dsl.sql pico_ql_dsl.sql]. All '''pico_ql_register()''' calls are located in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_procfs.c#L187 pico_ql_procfs.c:init_sqlite3()]. These are the places of interest for creating probes as described in this section. As an exercise try to add a column to the process virtual table ('''Process_VT'''), which is already represented. Then you can re-compile the module to include the newly-added column and load the module to use the column in SQL queries. [[Fast-track-installation-and-usage-instructions#top|Usage instructions]] available.
 
 Happy hacking!
 
@@ -46,7 +46,7 @@ Each point in this section explains the corresponding point of the [[Fast-track-
 
 1. An observation: since PiCO QL is a loadable kernel module it has direct access to the Linux kernel's exported data structures from the module's routines. All that is required is to include the data structure's header file.
 
-2. '''pico_ql_serve(sqlite3 *db)''' registers the virtual tables with SQLite and starts the query library service. This has been taken care of. You can also browse the code at [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_procfs.c#L206 pico_ql_procfs.c:init_sqlite3(sqlite3 *db)].
+2. '''pico_ql_serve(sqlite3 *db)''' registers the virtual tables with SQLite and starts the query library service. This has been taken care of. You can also browse the code at [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_procfs.c#L187 pico_ql_procfs.c:init_sqlite3(sqlite3 *db)].
 
 3. A reasonable question following from the previous point would be what is the meaning of '''"processes"'''. PiCO QL requires a convention to match a data structure with its relational representation so that a fitting virtual table can be generated and so that queries that regard the virtual table map to the matched data structure.
 
@@ -59,7 +59,7 @@ Sometimes a loop construct for traversing multi-element data structures is not a
 == More advanced probes ==
 
 The Linux kernel exports data structures with caution. Hence, it might be the case that your chosen data structure is not immediately available on its own. There are two ways to solve this issue:
-* Find how to reach the desired data structure from an exported data structure and provide the whole path to '''pico_ql_register()''' like in this [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_procfs.c#L207 case]. This case differs to nothing from the process described in [[Fast-track-roll-your-own-probes#wiki-Quickstart|Quickstart]].
+* Find how to reach the desired data structure from an exported data structure and provide the whole path to '''pico_ql_register()''' like in this [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_procfs.c#L188 case]. This case differs to nothing from the process described in [[Fast-track-roll-your-own-probes#wiki-Quickstart|Quickstart]].
 * Register the exported data structure, if it meets your purpose, and represent the associations between data structures in the path until you reach your data structure. Defining relational representations of embedded data structures are distinct from defining exported, able to be referenced, data structures in one way; no '''WITH REGISTERED C NAME''' is required for the embedded data structure since it is not registered but will be reachable through its parent structure.
 
 === Representing associations ===
