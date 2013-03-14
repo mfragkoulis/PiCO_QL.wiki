@@ -17,7 +17,7 @@ Special column definitions include the column’s:
 * access path, and 
 * associated virtual table. 
 
-Two kinds of special column definitions are supported, ''foreign key definitions'' (Listings 1, 2) and ''struct view inclusion definitions'' (Listings 3, 4).
+Two kinds of special column definitions are supported, ''foreign key definitions'' (Listings [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing1|1]], [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing2|2]]) and ''struct view inclusion definitions'' (Listings [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing3|3]], [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing4|4]]).
 
 <center><div id="Listing1">Listing 1: Struct view definition - ''has-a'' relationship (Figure 3)</div></center>
 ```sql
@@ -30,8 +30,9 @@ Two kinds of special column definitions are supported, ''foreign key definitions
             )
 ```
 
-The foreign key column definition (Listings 1, 2) supports relationships between virtual tables which in turn represent a ''has-a'' ([[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing1|Listing 1]]) or an ''is-a'' (Listing 2) association between the underlying OO data structures. A foreign key specification resembles its relational counterpart except that no matching column of the referenced table is specified. This is because the foreign key column matches against a standard column of the referenced virtual table, the '''base''' column. The '''base''' column though of fundamental importance it is not present in relational representation definitions. This is only because the DSL parser-compiler can understand when the column is required and auto-generates the appropriate code for it.
+The foreign key column definition (Listings [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing1|1]], [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing2|2]]) supports relationships between virtual tables which in turn represent a ''has-a'' ([[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing1|Listing 1]]) or an ''is-a'' ([[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing2|Listing 2]]) association between the underlying OO data structures. A foreign key specification resembles its relational counterpart except that no matching column of the referenced table is specified. This is because the foreign key column matches against a standard column of the referenced virtual table, the '''base''' column. The '''base''' column though of fundamental importance it is not present in relational representation definitions. This is only because the DSL parser-compiler can understand when the column is required and auto-generates the appropriate code for it.
 
+<center><div id="Listing2">Listing 2: Struct view definition - ''is-a'' normalization (Figure 4(b))</div></center>
 ```sql
             CREATE STRUCT VIEW PremiumAccount_SV (
                 overdraft INTEGER FROM overdraft, 
@@ -39,8 +40,9 @@ The foreign key column definition (Listings 1, 2) supports relationships between
             )
 ```
 
-Listings 2 and 3 illustrate the supported inheritance mapping options in terms of the DSL. Listing 2 presents the support for representing each class in the inheritance hierarchy as a separate virtual table (table per class mapping) and using a relationship to link them. ''self'' is a language keyword that denotes an empty access path. It functions as a placeholder and is used to support an inheritance mapping through a relationship instance. The base object’s identity is adequate information for the mapping in these cases. On the other hand, Listing 3 shows support for including inherited members as columns in each of the subclasses represented as virtual tables (table per concrete class mapping).
+Listings [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing2|2]] and [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing3|3]] illustrate the supported inheritance mapping options in terms of the DSL. Listing 2 presents the support for representing each class in the inheritance hierarchy as a separate virtual table (table per class mapping) and using a relationship to link them. ''self'' is a language keyword that denotes an empty access path. It functions as a placeholder and is used to support an inheritance mapping through a relationship instance. The base object’s identity is adequate information for the mapping in these cases. On the other hand, Listing 3 shows support for including inherited members as columns in each of the subclasses represented as virtual tables (table per concrete class mapping).
 
+<center><div id="Listing3">Listing 3: Struct view definition - ''is-a'' inclusion (Figure 4(c))</div></center>
 ```sql
             CREATE STRUCT VIEW PremiumAccount_SV ( 
                 overdraft INTEGER FROM overdraft, 
@@ -48,8 +50,9 @@ Listings 2 and 3 illustrate the supported inheritance mapping options in terms o
             )
 ```
 
-Including relational representations into others is useful for representing not only ''is-a'' but also ''has-a'' associations inline (Listing 4). Such is the case with a medical plan included in a customer’s relational representation in Figure 3.
+Including relational representations into others is useful for representing not only ''is-a'' but also ''has-a'' associations inline ([[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing4|Listing 4]]). Such is the case with a medical plan included in a customer’s relational representation in Figure 3.
 
+<center><div id="Listing4">Listing 4: Struct view definition - ''has-a'' inclusion (Figure 4(c))</div></center>
 ```sql
             CREATE STRUCT VIEW Customer_SV ( 
                 firstName TEXT FROM first name, 
@@ -77,8 +80,9 @@ The above information is taken from http://sqlite.org/datatype3.html where more 
 An advice concerning character arrays is to declare all as TEXT but those that belong to the std::string class. The latter can be defined as STRING.
 
 === Virtual table definitions ===
-Virtual table definitions (Listing 5) link an object-oriented data structure to its relational representation. They carry the virtual table’s name and in- formation about the data structure it represents. Data structure information includes an identifier (''C NAME'') and a type (''C TYPE''); the identifier maps the application code data structure to its virtual table representation; the type must agree with the data structure’s programming language type. A virtual table definition always links to a struct view definition through the using struct view syntax.
+Virtual table definitions ([[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing5|Listing 5]]) link an object-oriented data structure to its relational representation. They carry the virtual table’s name and information about the data structure it represents. Data structure information includes an identifier (''C NAME'') and a type (''C TYPE''); the identifier maps the application code data structure to its virtual table representation; the type must agree with the data structure’s programming language type. A virtual table definition always links to a struct view definition through the using struct view syntax.
 
+<center><div id="Listing5">Listing 5: Virtual table definition</div></center>
 ```sql
             CREATE VIRTUAL TABLE Account_VT 
             USING STRUCT VIEW Account_SV 
@@ -91,9 +95,10 @@ If ''C TYPE'' is a C++ collection it has to follow the ''SGI ForwardContainer'' 
 == Mapping a relational query evaluation to the underlying object-oriented environment ==
 In PiCO QL, the relational representation of an object-oriented data structure (OODS) comprises one or more virtual tables. Each virtual table in the representation enables access to some part of OODS using path expressions (see Listing 12 for an example of the underlying auto-generated routines).
 For example, a container of PremiumAccount objects could be represented by rendering the ''is-a'' association between classes Account and PremiumAccount via a table per class mapping — recall Figure 4(b); then the design would include two virtual tables, one for each class. The virtual table representing the Account type provides access to Account members and the virtual table representing the PremiumAccount type provides access to PremiumAccount members. Member access is provided by path expressions according to the DSL specification.
-Tables may be combined in sql queries by means of join operations (Listings 6, 7). Object-oriented data structures may span arbitrary levels of nesting. Although the nested data structure may be represented as one or more autonomous virtual table(s) in the relational interface, access to it is available through a parent data structure only. The virtual table representing the nested data structure (NVT) can only be used in SQL queries combined with the virtual table representing a parent data structure (PVT). For instance, one cannot select a customer’s associated medical plan without first selecting the customer. In addition, a join has to take place to allow querying of NVTs. The join uses the column of the PVT that refers to the nested structure (similar to a foreign key) and a notional column of the NVT called the '''base''' column. Every referenced virtual table has a '''base''' column; it acts as an internal identifier. The join is not a relational join. It has the effect of a simple instantiation and, therefore, it has the cost of an assignment. The base column acts as the activation interface of an NVT and guarantees type-safety by checking that the NVT’s specification is appropriate for representing the nested data structure.
+Tables may be combined in sql queries by means of join operations (Listings [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing6|6]], [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing7|7]]). Object-oriented data structures may span arbitrary levels of nesting. Although the nested data structure may be represented as one or more autonomous virtual table(s) in the relational interface, access to it is available through a parent data structure only. The virtual table representing the nested data structure (NVT) can only be used in SQL queries combined with the virtual table representing a parent data structure (PVT). For instance, one cannot select a customer’s associated medical plan without first selecting the customer. In addition, a join has to take place to allow querying of NVTs. The join uses the column of the PVT that refers to the nested structure (similar to a foreign key) and a notional column of the NVT called the '''base''' column. Every referenced virtual table has a '''base''' column; it acts as an internal identifier. The join is not a relational join. It has the effect of a simple instantiation and, therefore, it has the cost of an assignment. The base column acts as the activation interface of an NVT and guarantees type-safety by checking that the NVT’s specification is appropriate for representing the nested data structure.
 Providing relational views of object-oriented data using a relational query engine imposes one requirement to SQL queries. PVTs have to be specified before nvts in the from clause. This stems from the implementation of SQLite’s syntactic join evaluation and does not impose a limitation to query expressiveness.
 
+<center><div id="Listing6">Listing 6: Join query — querying ''is-a'' and ''has-a'' associations</div></center>
 ```sql
             SELECT ∗ FROM PremiumAccount_VT 
             JOIN Account_VT 
@@ -102,6 +107,7 @@ Providing relational views of object-oriented data using a relational query engi
             ON Customer_VT.base = Account_VT.customer_id;
 ```
 
+<center><div id="Listing7">Listing 7: Join query — querying polymorphic data structures</div></center>
 ```sql
             SELECT ∗ FROM Account_VT 
             JOIN PremiumAccount_VT 
@@ -110,8 +116,9 @@ Providing relational views of object-oriented data using a relational query engi
             ON SavingsAccount VT.base=Account VT.savingsaccount id;
 ```
 
-In addition to combining relational representations of associated data structures in an sql query, joins may also be used to combine relational representations of unassociated data structures; this is the equivalent of a relational join. Say the bank regulator requested account information of specific bank customers by providing their full names. After incorporating the customer list in the system and creating its relational representation (IRSCitizen_VT) we could issue the query shown in Listing 8.
+In addition to combining relational representations of associated data structures in an sql query, joins may also be used to combine relational representations of unassociated data structures; this is the equivalent of a relational join. Say the bank regulator requested account information of specific bank customers by providing their full names. After incorporating the customer list in the system and creating its relational representation (IRSCitizen_VT) we could issue the query shown in [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing8|Listing 8]].
 
+<center><div id="Listing8">Listing 8: Relational join query</div></center>
 ```sql
             SELECT ∗ FROM Customer_VT, IRSCitizen_VT 
             WHERE Customer_VT.first_name = IRSCitizen_VT.first_name 
