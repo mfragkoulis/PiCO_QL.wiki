@@ -19,14 +19,15 @@ Two kinds of special column definitions are supported, ''foreign key definitions
 
 ```sql
             CREATE STRUCT VIEW Account_SV ( 
-            description TEXT FROM description, 
-            balance INTEGER FROM get_balance(), 
-            available_amount INTEGER FROM available_amount, 
-            reserved_amount INTEGER FROM reserved_amount, 
-            FOREIGN KEY(customers_set_id) FROM get_owners() REFERENCES Customer_VT)
+                description TEXT FROM description, 
+                balance INTEGER FROM get_balance(), 
+                available_amount INTEGER FROM available_amount, 
+                reserved_amount INTEGER FROM reserved_amount, 
+                FOREIGN KEY(customers_set_id) FROM get_owners() REFERENCES Customer_VT
+            )
 ```
 
-The foreign key column definition (Listings 2, 3) supports relationships between virtual tables which in turn represent a '''has-a''' (Listing 2) or an '''is-a''' (Listing 3) association between the underlying OO data structures. A foreign key specification resembles its relational counterpart except that no matching column of the referenced table is specified. This is because the foreign key column matches against a standard column of the referenced virtual table, the base column. The base column though of fundamental importance it is not present in relational representation definitions. This is only because the DSL parser-compiler can understand when the column is required and auto-generates the appropriate code for it.
+The foreign key column definition (Listings 2, 3) supports relationships between virtual tables which in turn represent a ''has-a'' (Listing 2) or an ''is-a'' (Listing 3) association between the underlying OO data structures. A foreign key specification resembles its relational counterpart except that no matching column of the referenced table is specified. This is because the foreign key column matches against a standard column of the referenced virtual table, the '''base''' column. The base column though of fundamental importance it is not present in relational representation definitions. This is only because the DSL parser-compiler can understand when the column is required and auto-generates the appropriate code for it.
 
 ```sql
             CREATE STRUCT VIEW PremiumAccount_SV (
@@ -42,9 +43,9 @@ Listings 3 and 4 illustrate the supported inheritance mapping options in terms o
                 overdraft INTEGER FROM overdraft, 
                 INCLUDES STRUCT VIEW Account_SV) % Struct view inclusion
             )
-```sql
+```
 
-Including relational representations into others is useful for representing not only is-a but also has-a associations inline (Listing 5). Such is the case with a medical plan included in a customer’s relational representation in Figure 3.
+Including relational representations into others is useful for representing not only ''is-a'' but also ''has-a'' associations inline (Listing 5). Such is the case with a medical plan included in a customer’s relational representation in Figure 3.
 
 ```sql
             CREATE STRUCT VIEW Customer_SV ( 
