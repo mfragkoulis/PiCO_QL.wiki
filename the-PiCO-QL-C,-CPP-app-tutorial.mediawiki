@@ -1,6 +1,6 @@
 * α [[Quickstart]] tutorial
 
-* the [[PiCO QL DSL]]
+* the [[Relational representation and querying of object oriented data structures]]
 
 * the [[Plug-in process]]
 
