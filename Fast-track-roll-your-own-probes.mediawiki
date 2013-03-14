@@ -55,7 +55,7 @@ Each point in this section explains the corresponding point of the [[Fast-track-
 
 Sometimes a loop construct for traversing multi-element data structures is not available. In complex cases a defined macro is required. [https://github.com/mfragkoulis/PiCO_QL/blob/client-server/src/GNU-Linux/server/pico_ql_dsl.sql pico_ql_dsl.sql] contains a variety of '''USING LOOP''' examples.
 
-5. It is almost definite that you would find everything you need in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_dsl.sql pico_ql_dsl.sql] in order to extend the relational representation. There are many worked examples there both simple and advanced. An additional aid regards [[PiCO-QL-DSL#wiki-Datatypes|acceptable datatypes]] in relational representations.
+5. It is almost definite that you would find everything you need in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_dsl.sql pico_ql_dsl.sql] in order to extend the relational representation. There are many worked examples there both simple and advanced. An additional aid regards [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Datatypes|acceptable datatypes]] in relational representations.
 
 == More advanced probes ==
 
