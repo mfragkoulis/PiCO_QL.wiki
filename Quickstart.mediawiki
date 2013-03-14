@@ -90,6 +90,6 @@ the required definitions would be the following:
 For a complete list see [[Plug in process#Compile options|Compile options]]. 
 
 9. Execute application and open browser at:
-```http
+```markdown
                         http://localhost:8080
 ```
