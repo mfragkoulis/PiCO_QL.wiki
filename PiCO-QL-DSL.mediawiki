@@ -68,7 +68,8 @@ Virtual table definitions (Listing 6) link an object-oriented data structure to 
             WITH REGISTERED C TYPE set<Account ∗>;
 ```
 
-If ''C TYPE'' is a C++ collection it has to follow the ''SGI ForwardContainer'' and ''ForwardIterator'' concept. If it is a C data structure, its traversal is user-driven as explained in [[]].
+If ''C TYPE'' is a C++ collection it has to follow the ''SGI ForwardContainer'' and ''ForwardIterator'' concept. If it is a C data structure, its traversal is user-driven as explained in [[Fast-track-roll-your-own-probes#wiki-Loop-variants|Loop variants]].
+.
 
 === Mapping a relational query evaluation to the underlying object-oriented environment ===
 In PiCO QL, the relational representation of an object-oriented data structure (OODS) comprises one or more virtual tables. Each virtual table in the representation enables access to some part of OODS using path expressions (see Listing 12 for an example of the underlying auto-generated routines).
