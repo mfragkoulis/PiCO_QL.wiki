@@ -5,7 +5,7 @@
 3. Copy the contents of the ''src/'' source code folder in your application's source code folder, where the  C++ object collections of interest are located.
 
 4. Describe the collection(s) using the DSL, e.g. for the simple C++ source code provided below:
-```cpp
+```c++
                         #include <vector>
                         #include "Car.h"
                         using namespace std;
