@@ -1,0 +1,133 @@
+== Representing object associations ==
+PiCO QL provides a dsl for describing the mapping of the oo data into a relational model. The mapping is performed in two steps: a) ''struct view definitions'' describe a virtual table’s columns and b) ''virtual table definitions'' link a struct view definition to a program’s data structure type. Together they compose a relational representation definition. The DSL’s syntax is formally described in Listing 1 using '''Backus-Naur Form (BNF)''' notation.
+
+=== Struct view definitions ===
+Struct view definitions (Listings 2 – 5) describe the columns of a virtual table. They resemble relational table definitions. Struct view definitions include the struct view’s name and its attributes. Each attribute description contains the essential information for defining a virtual table column.
+Column definitions are of two types, data column definitions and special column definitions for representing has-a, many-many and '''is-a''' object associations. Data column definitions include the column’s name, data type, and access path, that is, a C++ expression that retrieves the column value from the object. Special column definitions include the column’s name, access path and associated virtual table. Two kinds of special column definitions are supported, foreign key definitions (Listings 2, 3) and struct view inclusion definitions (Listings 4, 5).
+
+```sql
+            CREATE STRUCT VIEW Account_SV ( 
+            description TEXT FROM description, 
+            balance INTEGER FROM get_balance(), 
+            available_amount INTEGER FROM available_amount, 
+            reserved_amount INTEGER FROM reserved_amount, 
+            FOREIGN KEY(customers_set_id) FROM get_owners() REFERENCES Customer_VT)
+```
+
+The foreign key column definition (Listings 2, 3) supports relationships between virtual tables which in turn represent a '''has-a''' (Listing 2) or an '''is-a''' (Listing 3) association between the underlying OO data structures. A foreign key specification resembles its relational counterpart except that no matching column of the referenced table is specified. This is because the foreign key column matches against a standard column of the referenced virtual table, the base column. The base column though of fundamental importance it is not present in relational representation definitions. This is only because the DSL parser-compiler can understand when the column is required and auto-generates the appropriate code for it.
+
+```sql
+            CREATE STRUCT VIEW PremiumAccount_SV (
+                overdraft INTEGER FROM overdraft, 
+                FOREIGN KEY(account id) FROM self REFERENCES Account_VT
+            )
+```
+
+Listings 3 and 4 illustrate the supported inheritance mapping options in terms of the DSL. Listing 3 presents the support for representing each class in the inheritance hierarchy as a separate virtual table (table per class mapping) and using a relationship to link them. ''self'' is a language keyword that denotes an empty access path. It functions as a placeholder and is used to support an inheritance mapping through a relationship instance. The base object’s identity is adequate information for the mapping in these cases. On the other hand, Listing 4 shows support for including inherited members as columns in each of the subclasses represented as virtual tables (table per concrete class mapping).
+
+```sql
+            CREATE STRUCT VIEW PremiumAccount_SV ( 
+                overdraft INTEGER FROM overdraft, 
+                INCLUDES STRUCT VIEW Account_SV) % Struct view inclusion
+            )
+```sql
+
+Including relational representations into others is useful for representing not only is-a but also has-a associations inline (Listing 5). Such is the case with a medical plan included in a customer’s relational representation in Figure 3.
+
+```sql
+            CREATE STRUCT VIEW Customer_SV ( 
+                firstName TEXT FROM first name, 
+                surname TEXT FROM surname, 
+                FOREIGN KEY(accounts_set_id) FROM get_accounts() REFERENCES Account_VT, 
+                INCLUDES STRUCT VIEW MedicalPlan_SV FROM get_mplan()) % Struct view inclusion
+            )
+```
+
+=== Virtual table definitions ===
+Virtual table definitions (Listing 6) link an object-oriented data structure to its relational representation. They carry the virtual table’s name and in- formation about the data structure it represents. Data structure information includes an identifier (C NAME) and a type (C TYPE); the identifier maps the application code data structure to its virtual table representation; the type must agree with the data structure’s programming language type. A virtual table definition always links to a struct view definition through the using struct view syntax.
+
+```sql
+            CREATE VIRTUAL TABLE Account_VT 
+            USING STRUCT VIEW Account_SV 
+            WITH REGISTERED C NAME accounts 
+            WITH REGISTERED C TYPE set<Account ∗>;
+```
+
+If ''C TYPE'' is a C++ collection it has to follow the ''SGI ForwardContainer'' and ''ForwardIterator'' concept. If it is a C data structure, its traversal is user-driven as explained in [[]].
+
+=== Mapping a relational query evaluation to the underlying object-oriented environment ===
+In PiCO QL, the relational representation of an object-oriented data structure (OODS) comprises one or more virtual tables. Each virtual table in the representation enables access to some part of oods using path expressions (see Listing 12 for an example of the underlying auto-generated routines).
+For example, a container of PremiumAccount objects could be represented by rendering the '''is-a''' association between classes Account and PremiumAccount via a table per class mapping —- recall Figure 4(b); then the design would include two virtual tables, one for each class. The virtual table representing the Account type provides access to Account members and the virtual table representing the PremiumAccount type provides access to PremiumAccount members. Member access is provided by path expressions according to the DSL specification.
+Tables may be combined in sql queries by means of join operations (Listings 7, 8). Object-oriented data structures may span arbitrary levels of nesting. Although the nested data structure may be represented as one or more autonomous virtual table(s) in the relational interface, access to it is available through a parent data structure only. The virtual table representing the nested data structure (NVT) can only be used in sql queries combined with the virtual table representing a parent data structure (PVT). For instance, one cannot select a customer’s associated medical plan without first selecting the customer. In addition, a join has to take place to allow querying of nvts. The join uses the column of the pvt that refers to the nested structure (similar to a foreign key) and a notional column of the nvt called the base column. Every referenced virtual table has a base column; it acts as an internal identifier. The join is not a relational join. It has the effect of a simple instantiation and, therefore, it has the cost of an assignment. The base column acts as the activation interface of an NVT and guarantees type-safety by checking that the NVT’s specification is appropriate for representing the nested data structure.
+Providing relational views of object-oriented data using a relational query engine imposes one requirement to SQL queries. pvts have to be specified before nvts in the from clause. This stems from the implementation of SQLite’s syntactic join evaluation and does not impose a limitation to query expressiveness.
+
+```sql
+            SELECT ∗ FROM PremiumAccount_VT 
+            JOIN Account_VT 
+            ON Account_VT.base = PremiumAccount_VT.account_id 
+            JOIN Customer_VT 
+            ON Customer_VT.base = Account_VT.customer_id;
+```
+
+```sql
+            SELECT ∗ FROM Account_VT 
+            JOIN PremiumAccount_VT 
+            ON PremiumAccount_VT.base=Account_VT.premiumaccount_id 
+            JOIN SavingsAccount_VT
+            ON SavingsAccount VT.base=Account VT.savingsaccount id;
+```
+
+In addition to combining relational representations of associated data structures in an sql query, joins may also be used to combine relational representations of unassociated data structures; this is the equivalent of a relational join. Say the bank regulator requested account information of specific bank customers by providing their full names. After incorporating the customer list in the system and creating its relational representation (irscitizen vt) we could issue the query shown in Listing 9.
+
+```sql
+            SELECT ∗ FROM Customer_VT, IRSCitizen_VT 
+            WHERE Customer_VT.first_name = IRSCitizen_VT.first_name 
+            AND Customer_VT.surname = IRSCitizen_VT.surname;
+```
+
+=== Datatypes ===
+Although PiCO_QL does not use SQLIte3 for storing data, the VT create statements and the data manipulation in the query process has to be done in datatypes that SQLite3 understands.
+
+Generally, SQLite3 uses a dynamic type system. This means that a value type is associated with the value itself. Except for an INTEGER PRIMARY KEY, any other column can be used to store a value of any storage class.
+
+Hence, SQLite3 uses storage classes to categorise types of data and storage classes are slightly more general than datatypes. For instance, the INTEGER storage class includes six different integer datatypes of different lengths. This favors disk efficiency. When the data are brought into memory, they are converted to the most general datatype. Consequently, for the most part the terms _storage class_ and _datatype_ can be used interchangeably.
+
+SQLite3's storage classes include:
+* NULL. The value is a NULL value.
+* INTEGER. The value is a signed integer, stored in 1, 2, 3, 4, 6, or 8 bytes depending on the magnitude of the value.
+* REAL. The value is a floating point value, stored as an 8-byte IEEE floating point number.
+* TEXT. The value is a text string, stored using the database encoding (UTF-8, UTF-16BE or UTF-16LE).
+* BLOB. The value is a blob of data, stored exactly as it was input.
+The above information is taken from http://sqlite.org/datatype3.html where more information about SQLite3's datatypes can be retrieved.
+
+An advice concerning character arrays is to declare all as TEXT but those that belong to the std::string class. The latter can be defined as STRING.
+
+
+=== Building blocks ===
+The user description, as per the DSL, is a structured plain text description that contains three types of declarations,
+* the include header files for application software classes involved and utilised containers,
+* element definitions and
+* table declarations.
+
+Element definitions resemble class declarations in an even more imperative style. They include the element's name and its attributes, where attribute information includes name, data type and access path. e.g.
+ <nowiki>           CREATE ELEMENT TABLE SuperAccount (
+            balance DOUBLE FROM get_balance(),
+            account_no TEXT FROM get_account_no(),
+            rate DOUBLE FROM get_rate(),
+            isbn INT FROM get_isbn()
+            );</nowiki>
+
+From another perspective, one could observe that element definitions take after relational table definitions.
+
+Element definitions may be reused. e.g.
+ <nowiki>           CREATE ELEMENT TABLE Account (
+            $SuperAccount,        // Element reuse
+            type TEXT FROM type
+            );</nowiki>
+
+Table declarations carry the virtual table's name and information about the C++ data structure it represents, that is its C++ base variable name and its type. The base variable name is required for registering the base memory location of the data structure with its virtual table representation, and its type for generating correct type information. A table declaration always links to an element definition through the table's name or through the template instantiation type. The rationale is to be able to reuse element definitions in table declarations as well as in other element definitions. e.g.
+ <nowiki>           CREATE TABLE Bank.Accounts
+            WITH BASE=accounts
+            AS SELECT * FROM vector<Account>;</nowiki>
+
+The table declaration together with the respective element definition complete a VT definition. Table declarations and element definitions end with a ';' (the primary delimeter) and, as mentioned, element definitions should precede the table declarations that refer to them. Columns in element definitions are separated by ',' (comma).
