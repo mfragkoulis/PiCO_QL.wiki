@@ -29,7 +29,7 @@ Two kinds of special column definitions are supported, ''foreign key definitions
             )
 ```
 
-The foreign key column definition (Listings 1, 2) supports relationships between virtual tables which in turn represent a ''has-a'' (Listing 1) or an ''is-a'' (Listing 2) association between the underlying OO data structures. A foreign key specification resembles its relational counterpart except that no matching column of the referenced table is specified. This is because the foreign key column matches against a standard column of the referenced virtual table, the '''base''' column. The '''base''' column though of fundamental importance it is not present in relational representation definitions. This is only because the DSL parser-compiler can understand when the column is required and auto-generates the appropriate code for it.
+The foreign key column definition (Listings 1, 2) supports relationships between virtual tables which in turn represent a ''has-a'' ([[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing1]]) or an ''is-a'' (Listing 2) association between the underlying OO data structures. A foreign key specification resembles its relational counterpart except that no matching column of the referenced table is specified. This is because the foreign key column matches against a standard column of the referenced virtual table, the '''base''' column. The '''base''' column though of fundamental importance it is not present in relational representation definitions. This is only because the DSL parser-compiler can understand when the column is required and auto-generates the appropriate code for it.
 
 ```sql
             CREATE STRUCT VIEW PremiumAccount_SV (
