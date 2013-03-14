@@ -1,5 +1,5 @@
 == Representing object associations ==
-PiCO QL provides a dsl for describing the mapping of the oo data into a relational model. The mapping is performed in two steps: a) ''struct view definitions'' describe a virtual table’s columns and b) ''virtual table definitions'' link a struct view definition to a program’s data structure type. Together they compose a relational representation definition. The DSL’s syntax is formally described in Listing 1 using '''Backus-Naur Form (BNF)''' notation.
+PiCO QL provides a DSL for describing the mapping of the OO data into a relational model. The mapping is performed in two steps: a) ''struct view definitions'' describe a virtual table’s columns and b) ''virtual table definitions'' link a struct view definition to a program’s data structure type. Together they compose a relational representation definition. The DSL’s syntax is formally described in Listing 1 using '''Backus-Naur Form (BNF)''' notation.
 
 === Struct view definitions ===
 Struct view definitions (Listings 2 – 5) describe the columns of a virtual table. They resemble relational table definitions. Struct view definitions include the struct view’s name and its attributes. Each attribute description contains the essential information for defining a virtual table column.
