@@ -30,12 +30,13 @@ This information is combined with a virtual table description (see previous poin
 
 To provide this information for the list of processes we would write:
 
- <nowiki>             CREATE VIRTUAL TABLE Process_VT
+```c
+              CREATE VIRTUAL TABLE Process_VT
               USING STRUCT VIEW Process_SV
               WITH REGISTERED C NAME processes
               WITH REGISTERED C TYPE struct task_struct *
-              USING LOOP list_for_each_entry_rcu(iter, &base->tasks, tasks)</nowiki>
-
+              USING LOOP list_for_each_entry_rcu(iter, &base->tasks, tasks)
+```
 5. All virtual table descriptions (struct view definitions) and virtual table definitions are located in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_dsl.sql pico_ql_dsl.sql]. All '''pico_ql_register()''' calls are located in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_procfs.c#L187 pico_ql_procfs.c:init_sqlite3()]. These are the places of interest for creating probes as described in this section. As an exercise try to add a column to the process virtual table ('''Process_VT'''), which is already represented. Then you can re-compile the module to include the newly-added column and load the module to use the column in SQL queries. [[Fast-track-installation-and-usage-instructions#top|Usage instructions]] available.
 
 Happy hacking!
@@ -95,15 +96,18 @@ An interface is required for traversing data structures like arrays and linked l
 [[Fast-track-roll-your-own-probes#wiki-Quickstart|Quickstart]]
 makes use of a Linux kernel built-in macro for traversing linked lists. 
 
- <nowiki>             CREATE VIRTUAL TABLE Process_VT
+```sql
+              CREATE VIRTUAL TABLE Process_VT
               USING STRUCT VIEW Process_SV
               WITH REGISTERED C NAME processes
               WITH REGISTERED C TYPE struct task_struct *
-              USING LOOP list_for_each_entry_rcu(iter, &base->tasks, tasks)</nowiki>
+              USING LOOP list_for_each_entry_rcu(iter, &base->tasks, tasks)
+```
 
 If such a mechanism does not exist, user defined macros in a specific place of the DSL description reserved for C declarations may customize the loop variant by means of iterator methods ('''declare''', '''begin''', '''end''', '''advance''') as in the following example. The DSL parser will substitute references to '''base''', which abstracts the data structure instantiation, with an appropriate variable instance. References to '''iter''' are reserved and denote the iterator.
 
- <nowiki>             #define EFile_VT_decl(X) struct file *X; int bit = 0
+```sql
+              #define EFile_VT_decl(X) struct file *X; int bit = 0
               #define EFile_VT_begin(X, Y, Z)  (X) = (Y)[(Z)]
               #define EFile_VT_advance(X, Y, Z) EFile_VT_begin(X,Y,Z)
 
@@ -120,7 +124,8 @@ If such a mechanism does not exist, user defined macros in a specific place of t
 === Performance counters ===
 PiCO QL can instrument operating system performance counters like any other kernel data structure. Performance counters, however, are not ordinary data structures. When requested for presentation they go through a phase of aggregation, thus accessing them in this context is a challenge. The following example achieves the representation of '''TCP /proc/net/snmp''' performance counters.
 
- <nowiki>             CREATE STRUCT VIEW TcpStat_SV (
+```c
+                 CREATE STRUCT VIEW TcpStat_SV (
                  RtoAlgorithm BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_RTOALGORITHM),
                  RtoMin BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_RTOMIN),
                  RtoMax BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_RTOMAX),
@@ -135,7 +140,8 @@ PiCO QL can instrument operating system performance counters like any other kern
                  RetransSegs BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_RETRANSSEGS),
                  InErrs BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_INERRS),
                  OutRsts BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_OUTRSTS)
-              )</nowiki>
+              )
+```
 
 Consequently, performance counters are computed within '''snmp_fold_field()''' by supplying the array of counters and the offset of the specific counter in the array. A number of notes follow.
 * Column access paths (what follows after the '''FROM''' clause) can take functions; the other way around is not always true, that is not all functions can sit in access paths. An example concerns functions that take as argument an instance except for the column's represented instance.
