@@ -3,7 +3,19 @@ PiCO QL provides a DSL for describing the mapping of the OO data into a relation
 
 === Struct view definitions ===
 Struct view definitions (Listings 2 – 5) describe the columns of a virtual table. They resemble relational table definitions. Struct view definitions include the struct view’s name and its attributes. Each attribute description contains the essential information for defining a virtual table column.
-Column definitions are of two types, data column definitions and special column definitions for representing has-a, many-many and '''is-a''' object associations. Data column definitions include the column’s name, data type, and access path, that is, a C++ expression that retrieves the column value from the object. Special column definitions include the column’s name, access path and associated virtual table. Two kinds of special column definitions are supported, foreign key definitions (Listings 2, 3) and struct view inclusion definitions (Listings 4, 5).
+Column definitions are of two types, data column definitions and special column definitions for representing ''has-a'', ''many-many'' and ''is-a'' object associations. Data column definitions include the column’s:
+
+* name, 
+* data type, and
+* access path, that is, a C++ expression that retrieves the column value from the object. 
+
+Special column definitions include the column’s:
+
+* name, 
+* access path, and 
+* associated virtual table. 
+
+Two kinds of special column definitions are supported, ''foreign key definitions'' (Listings 2, 3) and ''struct view inclusion definitions'' (Listings 4, 5).
 
 ```sql
             CREATE STRUCT VIEW Account_SV ( 
