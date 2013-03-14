@@ -31,9 +31,10 @@ the required definitions would be the following:
                              power INT FROM horse_power
                          );
 
-                         CREATE TABLE AllCars
-                         WITH BASE = cars AS 
-                         SELECT * FROM vector<Car>;
+                         CREATE VIRTUAL TABLE AllCars
+                         USING STRUCT VIEW Car
+                         WITH REGISTERED C NAME cars 
+                         WITH REGISTERED C TYPE vector<Car>;
 ```
 5. Add the header file '''#include pico_ql_search.h''' and the calls to the library '''pico_ql_register(void *data_structure, const char *ds_name);''', '''pico_ql_serve();''' into a convenient place of the source code file, where your object collections are located. The former function makes a described collection available to the library, the latter initiates the library as in:
 ```c
@@ -56,7 +57,7 @@ the required definitions would be the following:
 ```
 
 6. Execute:
-```ruby
+```shell
                          ruby pico_ql_generator.rb pico_ql_dsl.sql
                          -> Created/updated pico_ql_search.cpp .
                          -> Created/updated pico_ql_makefile.append .
