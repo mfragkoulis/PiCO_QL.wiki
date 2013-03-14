@@ -30,10 +30,9 @@ the required definitions would be the following:
                              power INT FROM horse_power
                          );
 
-                         CREATE TABLE CarsDB.AllCars
+                         CREATE TABLE AllCars
                          WITH BASE = cars AS 
                          SELECT * FROM vector<Car>;</nowiki>
-According to the latter definition, virtual table AllCars will belong to database CarsDB. This is only a representation, i.e. a virtual table. Only the table schema will be stored and no physical storage for data will be occupied.
 
 5. Add the header file '''#include pico_ql_search.h''' and the calls to the library '''pico_ql_register(void *data_structure, const char *ds_name);''', '''pico_ql_serve();''' into a convenient place of the source code file, where your object collections are located. The former function makes a described collection available to the library, the latter initiates the library as in:
 ```c
