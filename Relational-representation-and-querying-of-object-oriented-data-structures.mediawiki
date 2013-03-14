@@ -1,7 +1,7 @@
 == Representing object associations ==
-PiCO QL provides a relational representation of object-oriented data structures in the form of virtual tables supported by SQLite, an embeddable database engine. This includes [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Mapping_''has-a""_associations|has-a associations between objects]], many-to-many associations between objects (section 3.1.2) and is-a associations and subtype polymorphism (section 3.1.3).
+PiCO QL provides a relational representation of object-oriented data structures in the form of virtual tables supported by SQLite, an embeddable database engine. This includes [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Mapping_has-a_associations|has-a associations between objects]], many-to-many associations between objects (section 3.1.2) and is-a associations and subtype polymorphism (section 3.1.3).
 
-=== Mapping ''has-a'' associations ===
+=== Mapping has-a associations ===
 Has-a associations are of two types: has-one and has-many. Here we
 describe how these are represented. Let the containing object be an object with some contents and the contained be those contents. Has-one associa- tions include built-in primitive values, references to primitives, objects and references to objects. These are represented as columns in a virtual table that stands for the containing object. Has-many associations include collec- tions of contained objects and references to collections of contained objects. These are represented by an associated table that stands for the collection of contained objects. Although the associated table’s schema is static, the contents of the associated table are specific to the containing object instance: each instance of the containing instance has distinct contents.
 
