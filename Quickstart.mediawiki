@@ -55,7 +55,7 @@ the required definitions would be the following:
 ```
 
 6. Execute:
- <nowiki>                        ruby pico_ql_generator.rb pico_ql_dsl.sql [typesafe]
+ <nowiki>                        ruby pico_ql_generator.rb pico_ql_dsl.sql
                          -> Created/updated pico_ql_search.cpp .
                          -> Created/updated pico_ql_makefile.append .</nowiki>
 
