@@ -1,6 +1,6 @@
 * α [[Quickstart]] tutorial
 
-* the [[PiCO_QL DSL]]
+* the [[PiCO QL DSL]]
 
 * the [[Plug-in process]]
 
