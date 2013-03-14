@@ -97,7 +97,7 @@ In PiCO QL, the relational representation of an object-oriented data structure (
 
 <center><div id="Listing6">Listing 6: Software structure of relational representation</div></center>
 ```cpp
-             int Account VT search(...) { 
+             int Account_VT_search(...) { 
                ...
                switch(col) { 
                case 0:
