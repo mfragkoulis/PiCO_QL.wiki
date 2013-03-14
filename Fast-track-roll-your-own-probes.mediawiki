@@ -55,7 +55,7 @@ Each point in this section explains the corresponding point of the [[Fast-track-
 
 Sometimes a loop construct for traversing multi-element data structures is not available. In complex cases a defined macro is required. [https://github.com/mfragkoulis/PiCO_QL/blob/client-server/src/GNU-Linux/server/pico_ql_dsl.sql pico_ql_dsl.sql] contains a variety of '''USING LOOP''' examples.
 
-5. It is almost definite that you would find everything you need in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_dsl.sql pico_ql_dsl.sql] in order to extend the relational representation. There are many worked examples there both simple and advanced. An additional aid regards [[DSL#wiki-Datatypes|acceptable datatypes]] in relational representations.
+5. It is almost definite that you would find everything you need in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_dsl.sql pico_ql_dsl.sql] in order to extend the relational representation. There are many worked examples there both simple and advanced. An additional aid regards [[PiCO-QL-DSL#wiki-Datatypes|acceptable datatypes]] in relational representations.
 
 == More advanced probes ==
 
@@ -68,9 +68,9 @@ This alternative introduces the link that allows representing an arbitrary graph
 
 Associations include '''has-a''' associations and '''many-to-many''' associations between data structures. To the best of our knowledge a number of many-many associations exist in the kernel, like the association between processes and shared memory segments, but they are not navigable from both sides. In the unlikely event that the kernel introduces such associations, our method can represent them.
 
-'''has-a''' associations are of two types: '''has-one''', where a
-data structure has an one-to-one association with another data structure or reference to data structure, and '''has-many''', where a data structure has an one-to-many association with another data structure or reference to data structure.
-'''has-one''' associations include in-built primitive values, references to primitives, data structures and references to data structures. These are represented as attributes in a virtual table that stands for the containing data structure. Alternatively, an associated virtual table can be used to stand for has-one associations identically to the representation of has-many associations. '''has-many''' associations are represented by an associated table that corresponds to the set of contained data structures. Although the associated table’s schema is static, ''the contents of the associated table are specific to the containing data structure instance: for each instance of the containing instance we have distinct contents''. 
+''has-a'' associations are of two types: ''has-one'', where a
+data structure has an one-to-one association with another data structure or reference to data structure, and ''has-many'', where a data structure has an one-to-many association with another data structure or reference to data structure.
+''has-one'' associations include in-built primitive values, references to primitives, data structures and references to data structures. These are represented as attributes in a virtual table that stands for the containing data structure. Alternatively, an associated virtual table can be used to stand for has-one associations identically to the representation of has-many associations. ''has-many'' associations are represented by an associated table that corresponds to the set of contained data structures. Although the associated table’s schema is static, ''the contents of the associated table are specific to the containing data structure instance: for each instance of the containing instance we have distinct contents''. 
 
 Both association types are represented in the same manner in the DSL. The foreign key column definition (see [https://gist.github.com/4687499 Process_SV]) 
 
@@ -78,7 +78,7 @@ Both association types are represented in the same manner in the DSL. The foreig
        FOREIGN KEY(fs_fd_file_id) FROM files->fdt REFERENCES EFile_VT POINTER
 ```
 
-supports relationships between virtual tables, which in turn represent a '''has-a''' association between the underlying data structures. A foreign key specification resembles its relational counterpart except that no matching column of the referenced table is specified. This is because the foreign key column matches against a standard column of the referenced virtual table. Two more notes regarding the foreign key definition involve:
+supports relationships between virtual tables, which in turn represent a ''has-a'' association between the underlying data structures. A foreign key specification resembles its relational counterpart except that no matching column of the referenced table is specified. This is because the foreign key column matches against a standard column of the referenced virtual table. Two more notes regarding the foreign key definition involve:
 * the special identifier POINTER, which is used to denote that the column maps to a pointer type
 * the extensive use of path expressions in access paths
 The former is required to generate code that meets mapped data structures types while the latter is a core aspect of the mapping method and of the query evaluation mechanism.
