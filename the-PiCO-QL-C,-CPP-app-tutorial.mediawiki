@@ -1,7 +1,7 @@
-* α [[Quickstart]] tutorial
+* [[Quickstart]] tutorial
 
-* the [[Relational representation and querying of object oriented data structures]]
+* [[Relational representation and querying of object oriented data structures]]
 
-* the [[Plug-in process]]
+* [[Plug-in process]]
 
 * [[Usage instructions]]
