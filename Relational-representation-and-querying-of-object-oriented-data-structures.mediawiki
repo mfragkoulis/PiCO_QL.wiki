@@ -78,7 +78,7 @@ Listings [[Relational-representation-and-querying-of-object-oriented-data-struct
 
 Including relational representations into others is useful for representing not only ''is-a'' but also ''has-a'' associations inline ([[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing4|Listing 4]]). Such is the case with a medical plan included in a customer’s relational representation in Figures [https://github.com/mfragkoulis/PiCO_QL/blob/master/doc/figure3a.pdf 3(a)], [https://github.com/mfragkoulis/PiCO_QL/blob/master/doc/figure3b.pdf 3(b)].
 
-<center><div id="Listing4">Listing 4: Struct view definition - ''has-a'' inclusion ([https://github.com/mfragkoulis/PiCO_QL/blob/master/doc/figure4c.pdf Figure 4(c)])</div></center>
+<center><div id="Listing4">Listing 4: Struct view definition - ''has-a'' inclusion ([https://github.com/mfragkoulis/PiCO_QL/blob/master/doc/figure3b.pdf Figure 3(b)])</div></center>
 ```sql
             CREATE STRUCT VIEW Customer_SV ( 
                 firstName TEXT FROM first name, 
