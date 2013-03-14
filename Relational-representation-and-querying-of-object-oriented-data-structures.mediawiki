@@ -18,7 +18,8 @@ Special column definitions include the column’s:
 * associated virtual table. 
 
 Two kinds of special column definitions are supported, ''foreign key definitions'' (Listings 1, 2) and ''struct view inclusion definitions'' (Listings 3, 4).
-<div id="Listing1">Listing 1</div>
+
+<div id="Listing1">Listing 1: Struct view definition - ''has-a'' relationship (Figure 3)</div>
 ```sql
             CREATE STRUCT VIEW Account_SV ( 
                 description TEXT FROM description, 
