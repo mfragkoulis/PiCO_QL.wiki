@@ -14,7 +14,7 @@ In PiCO QL we provide each virtual table representing a nested data structure wi
 
 In the relational model, a ''many-to-many'' relationship requires an intermediate table for the mapping.
 
-In PiCO QL virtual tables provide a relational representation to an application’s data structures, but are only views on the data. For each instance of a Customer (say John Doe) a distinct Account_VT (say John Doe Account_VT) virtual table is instantiated. Similarly, for each instance of an Account (say Saving_Account) a distinct Customer_VT (say Saving_Account_Customer_VT) is instantiated.
+In PiCO QL virtual tables provide a relational representation to an application’s data structures, but are only views on the data. For each instance of a Customer (say John Doe) a distinct Account_VT (say John_Doe_Account_VT) virtual table is instantiated. Similarly, for each instance of an Account (say Saving_Account) a distinct Customer_VT (say Saving_Account_Customer_VT) is instantiated.
 
 === Mapping is-a associations ===
 The support of ''is-a'' associations in the object-oriented paradigm provides
