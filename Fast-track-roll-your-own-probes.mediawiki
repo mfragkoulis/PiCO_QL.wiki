@@ -30,7 +30,7 @@ This information is combined with a virtual table description (see previous poin
 
 To provide this information for the list of processes we would write:
 
-```c
+```sql
               CREATE VIRTUAL TABLE Process_VT
               USING STRUCT VIEW Process_SV
               WITH REGISTERED C NAME processes
@@ -74,7 +74,9 @@ data structure has an one-to-one association with another data structure or refe
 
 Both association types are represented in the same manner in the DSL. The foreign key column definition (see [https://gist.github.com/4687499 Process_SV]) 
 
+```sql
        FOREIGN KEY(fs_fd_file_id) FROM files->fdt REFERENCES EFile_VT POINTER
+```
 
 supports relationships between virtual tables, which in turn represent a '''has-a''' association between the underlying data structures. A foreign key specification resembles its relational counterpart except that no matching column of the referenced table is specified. This is because the foreign key column matches against a standard column of the referenced virtual table. Two more notes regarding the foreign key definition involve:
 * the special identifier POINTER, which is used to denote that the column maps to a pointer type
@@ -119,12 +121,13 @@ If such a mechanism does not exist, user defined macros in a specific place of t
                     (unsigned long *)base->open_fds, base->max_fds))); 
                  bit < base->max_fds; 
                  EFile_VT_advance(iter, base->fd, (bit = find_next_bit( 
-                    (unsigned long *)base->open_fds, base->max_fds, bit + 1)))</nowiki>
+                    (unsigned long *)base->open_fds, base->max_fds, bit + 1)))
+```
 
 === Performance counters ===
 PiCO QL can instrument operating system performance counters like any other kernel data structure. Performance counters, however, are not ordinary data structures. When requested for presentation they go through a phase of aggregation, thus accessing them in this context is a challenge. The following example achieves the representation of '''TCP /proc/net/snmp''' performance counters.
 
-```c
+```sql
                  CREATE STRUCT VIEW TcpStat_SV (
                  RtoAlgorithm BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_RTOALGORITHM),
                  RtoMin BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_RTOMIN),
