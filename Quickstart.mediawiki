@@ -18,11 +18,12 @@
                         }
 ```
 the required definitions would be the following:
- <nowiki>                       #include <vector>
+```sql
+                        #include <vector>
                         #include "Car.h"
                         using namespace std;
                         ;
-                        CREATE ELEMENT TABLE Car (
+                        CREATE STRUCT VIEW Car (
                              colPlate STRING FROM get_plate(),
                              brandCol STRING FROM brand,
                              col_model STRING FROM model,
@@ -32,8 +33,8 @@ the required definitions would be the following:
 
                          CREATE TABLE AllCars
                          WITH BASE = cars AS 
-                         SELECT * FROM vector<Car>;</nowiki>
-
+                         SELECT * FROM vector<Car>;
+```
 5. Add the header file '''#include pico_ql_search.h''' and the calls to the library '''pico_ql_register(void *data_structure, const char *ds_name);''', '''pico_ql_serve();''' into a convenient place of the source code file, where your object collections are located. The former function makes a described collection available to the library, the latter initiates the library as in:
 ```c
                          #include <vector>
@@ -55,15 +56,17 @@ the required definitions would be the following:
 ```
 
 6. Execute:
- <nowiki>                        ruby pico_ql_generator.rb pico_ql_dsl.sql
+```ruby
+                         ruby pico_ql_generator.rb pico_ql_dsl.sql
                          -> Created/updated pico_ql_search.cpp .
-                         -> Created/updated pico_ql_makefile.append .</nowiki>
-
+                         -> Created/updated pico_ql_makefile.append .
+```
 7. The generated file pico_ql_makefile.append is a guideline for modifying your application's makefile to compile with the PiCO QL library. There are three actions that need to be settled (shortened example follows).
 * Copy the targets and dependencies for the library's source code files from ''pico_ql_makefile.append'' to your application's makefile (the first four and the last five lines in the example below).
 * Embed the dependencies and recipe aimed for the linker from ''pico_ql_makefile.append'' to your application's makefile (lines 5-7 in the example below).
 * Include ''pico_ql_search.h'' in the dependencies of the makefile target that matches the above mentioned modified source code file (see the eighth line in the example below).
- <nowiki>            1            ifdef PICO_QL_JOIN_THREADS
+```shell
+            1            ifdef PICO_QL_JOIN_THREADS
             2            CXXFLAGS+=-DPICO_QL_JOIN_THREADS
             3            CFLAGS+=-DPICO_QL_JOIN_THREADS
             4            endif
@@ -76,8 +79,8 @@ the required definitions would be the following:
            11            pico_ql_vt.o: pico_ql_vt.c pico_ql_vt.h pico_ql_search.h
            12            pico_ql_interface.o: pico_ql_interface.c pico_ql_interface.h pico_ql_vt.h pico_ql_test.h
            13            pico_ql_search_helper.o: pico_ql_search_helper.cpp pico_ql_search_helper.h pico_ql_search.h
-           14            pico_ql_test.o: pico_ql_test.c pico_ql_test.h</nowiki>
-
+           14            pico_ql_test.o: pico_ql_test.c pico_ql_test.h
+```
 
 8. Compile with:
  <nowiki>                        make PICO_QL_JOIN_THREADS=1 </nowiki>
