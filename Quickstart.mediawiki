@@ -5,7 +5,7 @@
 3. Copy the contents of the ''src/'' source code folder in your application's source code folder, where the  C++ object collections of interest are located.
 
 4. Describe the collection(s) using the DSL, e.g. for the simple C++ source code provided below:
-```c
+```cpp
                         #include <vector>
                         #include "Car.h"
                         using namespace std;
@@ -66,7 +66,7 @@ the required definitions would be the following:
 * Copy the targets and dependencies for the library's source code files from ''pico_ql_makefile.append'' to your application's makefile (the first four and the last five lines in the example below).
 * Embed the dependencies and recipe aimed for the linker from ''pico_ql_makefile.append'' to your application's makefile (lines 5-7 in the example below).
 * Include ''pico_ql_search.h'' in the dependencies of the makefile target that matches the above mentioned modified source code file (see the eighth line in the example below).
-```cmake
+```bash
             1            ifdef PICO_QL_JOIN_THREADS
             2            CXXFLAGS+=-DPICO_QL_JOIN_THREADS
             3            CFLAGS+=-DPICO_QL_JOIN_THREADS
