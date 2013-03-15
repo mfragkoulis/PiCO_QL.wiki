@@ -103,7 +103,7 @@ SQLite3's storage classes include:
 * BLOB. The value is a blob of data, stored exactly as it was input.
 The above information is taken from http://sqlite.org/datatype3.html where more information about SQLite3's datatypes can be retrieved.
 
-An advice concerning character arrays is to declare all as TEXT but those that belong to the std::string class. The latter can be defined as STRING.
+An advice concerning character arrays is to declare all as ''TEXT'' but those that belong to the ''std::string'' class. The latter can be defined as ''STRING''.
 
 === Virtual table definitions ===
 Virtual table definitions ([[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-Listing5|Listing 5]]) link an object-oriented data structure to its relational representation. They carry the virtual table’s name and information about the data structure it represents. Data structure information includes an identifier (''C NAME'') and a type (''C TYPE''); the identifier maps the application code data structure to its virtual table representation; the type must agree with the data structure’s programming language type. A virtual table definition always links to a struct view definition through the using struct view syntax.
