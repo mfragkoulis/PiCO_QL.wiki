@@ -40,7 +40,7 @@ the required definitions would be the following:
                          WITH REGISTERED C TYPE vector<Car>;
 ```
 
-5. Add the header file '''#include pico_ql_search.h''' and the calls to the library '''pico_ql_register(void *data_structure, const char *ds_name);''', '''pico_ql_serve();''' into a convenient place of the source code file, where your object collections are located. The former function makes a described collection available to the library, the latter initiates the library as in:
+5. Add the header file '''#include pico_ql_search.h''' and the calls to the library '''pico_ql_register(void *data_structure, const char *ds_name);''', '''pico_ql_serve();''' into a convenient place of the source code file(s), where your object collections are located. The former function registers a described collection available to the library, the latter initiates the library as in:
 
 ```cpp
                          #include <vector>
