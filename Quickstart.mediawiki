@@ -56,8 +56,7 @@ the required definitions would be the following:
                              pico_ql_register(&cars, "cars");     /* Export the collection and register it   
                                                                    * with the library.
                                                                    */
-                             while (pico_ql_serve())            // Start the query interface.
-                                      ;
+                             pico_ql_serve();                     // Start the query interface.
                          }
 ```
 
