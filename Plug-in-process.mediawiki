@@ -1,4 +1,4 @@
-After defining a relational representation of data structures using the [[Relational-representation-of-objectoriented-data-structures#wiki-PiCO_QL_DSL|PiCO QL DSL]], users should provide this description (say ''pico_ql_dsl.sql'' to the Ruby parser-generator by executing:
+After defining a relational representation of data structures using the [[Relational-representation-and-querying-of-object-oriented-data-structures#wiki-DSL_syntax|PiCO QL DSL]], users should provide this description (say ''pico_ql_dsl.sql'' to the Ruby parser-generator by executing:
 
 ```bash
             cd PiCO QL/src
