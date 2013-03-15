@@ -7,4 +7,4 @@ In a happy day scenario ''pico_ql_serve()'' returns 101 (SQLITE_DONE).
 In production mode (PICO_QL_TEST not defined) PICO QL opens a port at ''localhost'' where the SWILL web interface is listening for query requests. Opening a browser at this address reveals the query interface. The port number is provided as an argument to ''pico_ql_serve()''. A usual port number is ''8080''.
 
 == Updating virtual table definitions ==
-Users may update table definitions in the DSL, execute the generator, re-compile and execute the application.
+Users may update table definitions in the DSL then execute the generator, re-compile, and execute the application.
