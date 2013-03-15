@@ -1,6 +1,6 @@
 * [[Quickstart]] tutorial
 
-* [[Relational representation and querying of object oriented data structures]]
+* [[Relational representation and querying of data structures]]
 
 * [[Plug-in process]]
 
