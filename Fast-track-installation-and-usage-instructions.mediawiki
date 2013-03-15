@@ -28,7 +28,9 @@ to copy header file placeholders that PiCO QL requires in the central catalogue.
 
 and clean compilation artifacts by typing
 
+```bash
                  make clean
+```
 
 5. To load the module type
 
@@ -38,7 +40,9 @@ and clean compilation artifacts by typing
 
 6. You can verify that the module is loaded by typing
 
+```bash
                  grep 'picoQL' /proc/modules
+```
 
 7. Entering an SQL query is as easy as
 
@@ -104,7 +108,7 @@ and clean compilation artifacts by typing
 
 4. Open your favorite browser and go to
 
-```http
+```javascript
                  http://localhost:8080
 ```
 
