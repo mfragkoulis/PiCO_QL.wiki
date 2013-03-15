@@ -5,8 +5,8 @@ After defining a relational representation of data structures using the [[Relati
             ruby pico_ql_generator.rb pico_ql_dsl.sql [cpp] [c] [kernel] [mem_mgt] [no_mem_mgt] [debug]
 ```
 
-''cpp'' and ''mem_mgt'' are the default configuration. They mean generate code for C++ build and provide
-appropriate memory containers for storing method results in case they contain temporaries respectively.
+''cpp'' and ''mem_mgt'' are the default configuration. ''cpp'' means generate code for C++ build and ''mem_mgt'' means provide
+appropriate memory containers for storing method return variables in case they contain temporaries.
 ''c'' means generate code for C build while ''kernel'' means generate code for Linux kernel module build.
 The option ''debug'' prints debug information.
 
