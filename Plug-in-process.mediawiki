@@ -16,7 +16,7 @@ Users can register data structures with PiCO QL by calling:
             void pico_ql_register(void *data_structure, const char *ds_name) 
 ```
 
-Each data structure will be represented as a virtual table. '''void *data_structure''' is a pointer to a described C/C++ data structure and '''const char *ds_name''' is a name for the data structure that has to agree with the C NAME used in the DSL description (WITH REGISTERED C NAME '''ds_name''').
+Each data structure will be represented as one or more virtual table. '''void *data_structure''' is a pointer to a described C/C++ data structure and '''const char *ds_name''' is a name for the data structure that has to agree with the C NAME used in the DSL description (WITH REGISTERED C NAME '''ds_name''').
 
 The library is initiated with a call to:
 
