@@ -1,16 +1,30 @@
-After the writing of the description, users should be able to execute the ruby parser and generator successfully. This can be found in the src/ directory as ''pico_ql_generator.rb'' and takes at most three arguments, the file where the description resides and, optionally, the option ''typesafe'' which instructs the generator to generate code for type safety and the option ''debug'' which prints debug information. In UNIX like systems, typing 
+After defining a relational representation of data structures using the [[Relational-representation-of-objectoriented-data-structures#wiki-PiCO_QL_DSL|PiCO QL DSL]], users should provide this description (say ''pico_ql_dsl.sql'' to the Ruby parser-generator by executing:
 
-            ruby pico_ql_generator.rb pico_ql_dsl.sql typesafe
+```bash
+            cd PiCO QL/src
+            ruby pico_ql_generator.rb pico_ql_dsl.sql [cpp] [c] [kernel] [mem_mgt] [no_mem_mgt] [debug]
+```
 
-would generate two files, ''pico_ql_search.cpp'' and ''pico_ql_makefile.append'' to merge with the application's makefile. As a last action, users should add the ''pico_ql_search.h'' header file to the file where the library will be called from, add the line 
+''cpp'' and ''mem_mgt'' are the default configuration. They mean generate code for C++ build and provide
+appropriate memory containers for storing method results in case they contain temporaries respectively.
+''c'' means generate code for C build while ''kernel'' means generate code for Linux kernel module build.
+The option ''debug'' prints debug information.
 
+Users can register data structures with PiCO QL by calling:
+
+```cpp
             void pico_ql_register(void *data_structure, const char *ds_name) 
+```
 
-for each data structure users want to represent as a virtual table and initiate the library by adding the call:
+Each data structure will be represented as a virtual table. '''void *data_structure''' is a pointer to a described C/C++ data structure and '''const char *ds_name''' is a name for the data structure that has to agree with the C NAME used in the DSL description (WITH REGISTERED C NAME '''ds_name''').
 
-            pico_ql_serve();   
+The library is initiated with a call to:
 
-That's it. '''void *data_structure''' is a pointer to a described C++ data structure and '''const char *ds_name''' is a name for the data structure that has to be identical to the variable name used in the DSL description (WITH BASE = ds_name). The definition will be generated in the ''pico_ql_search.cpp''.
+```cpp
+            int pico_ql_serve();   
+```
+
+Application source code files containing the above two calls should include the ''pico_ql_search.h'' header file.
 
 
 == Compile options ==
