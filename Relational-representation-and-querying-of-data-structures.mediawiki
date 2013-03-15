@@ -121,7 +121,7 @@ If ''C TYPE'' is a C++ collection it has to follow the ''SGI ForwardContainer'' 
 == Mapping a relational query evaluation to the underlying object-oriented environment ==
 In PiCO QL, the relational representation of an object-oriented data structure (OODS) comprises one or more virtual tables. Each virtual table in the representation enables access to some part of OODS using path expressions (see [[Relational-representation-and-querying-of-data-structures#wiki-Listing6|Listing 6]]) for an example of the underlying auto-generated routines).
 
-<center><div id="Listing6">Listing 6: Software structure of relational representation</div></center>
+<center><div id="Listing6">Listing 6: Software structure of relational representation (auto-generated code)</div></center>
 ```cpp
              int Account_VT_search(...) { 
                ...
