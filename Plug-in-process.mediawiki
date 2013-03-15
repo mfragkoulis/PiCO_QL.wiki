@@ -24,7 +24,7 @@ The library is initiated with a call to:
             int pico_ql_serve();   
 ```
 
-Application source code files containing the above two calls should include the ''pico_ql_search.h'' header file.
+Application source code files containing the above two calls should include the ''pico_ql_search.h'' header file. [https://github.com/mfragkoulis/PiCO_QL/blob/master/doc/figure6.pdf Figure 6] presents the plug-in process.
 
 
 == Compile options ==
