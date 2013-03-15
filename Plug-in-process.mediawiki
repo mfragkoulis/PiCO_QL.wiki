@@ -38,6 +38,6 @@ The flags PICO_QL_DEBUG, PICO_QL_TEST, PICO_QL_SINGLE_THREADED, PICO_QL_JOIN_THR
 
 * PICO_QL_JOIN_THREADS starts the library in a separate thread from the application's. Either the previous or this compile option has to be defined otherwise the PiCO QL library won't start.
 
-* PICO_QL_HANDLE_TEXT_ARRAY forces the use of a dynamic </wiki> vector<string*> </nowiki> to hold char array return values of methods. This is useful in case of virtual methods that write to the same or neighboring memory locations their return value and the columns that represent them coexist in a SELECT clause. Since SQLite collects each column's value and presents them when the whole row is complete, the return values of the virtual methods are messed up when SQLite uses the pointer to the character array provided to it.
+* PICO_QL_HANDLE_TEXT_ARRAY forces the use of a dynamic <nowiki> vector<string*> </nowiki> to hold char array return values of methods. This is useful in case of virtual methods that write to the same or neighboring memory locations their return value and the columns that represent them coexist in a SELECT clause. Since SQLite collects each column's value and presents them when the whole row is complete, the return values of the virtual methods are messed up when SQLite uses the pointer to the character array provided to it.
 
 * PICO_QL_HANDLE_POLYMORPHISM drives dynamic type checks to ensure the safe querying of polymorphic data structures.
