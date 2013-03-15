@@ -24,8 +24,8 @@ the required definitions would be the following:
                         using namespace std;
                         ;
                         CREATE STRUCT VIEW Car (
-                             colPlate STRING FROM get_plate(),
-                             brandCol STRING FROM brand,
+                             colPlate TEXT FROM get_plate(),
+                             brandCol TEXT FROM brand,
                              col_model STRING FROM model,
                              color STRING FROM color,
                              power INT FROM horse_power
