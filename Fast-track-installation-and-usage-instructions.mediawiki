@@ -108,7 +108,7 @@ and clean compilation artifacts by typing
 
 4. Open your favorite browser and go to
 
-```javascript
+```markdown
                  http://localhost:8080
 ```
 
