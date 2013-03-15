@@ -94,7 +94,7 @@ the required definitions would be the following:
 ```bash
                         make PICO_QL_JOIN_THREADS=1 
 ```
-For a complete list see [[Plug in process#Compile options|Compile options]]. 
+For a complete list see [[Plug-in-process#wiki-Compile_options|Compile options]]. 
 
 9. Execute application and open browser at:
 ```markdown
