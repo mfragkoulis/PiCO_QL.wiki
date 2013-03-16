@@ -10,7 +10,7 @@ In production mode (PICO_QL_TEST not defined) PICO QL opens a port at ''localhos
 SQL queries conform to ANSI SQL92 standard.
 
 === The rownum column ===
-Virtual tables representing C++ collections or C multi-element data structures have an extra column, the ''rownum'' column. It indexes the position of an element inside a C++ collection or a C multi-element data structure. It can be projected in queries as usual and it can be selected using an equality constraint, e.g. ''WHERE rownum = 4'' selects the fourth element. The ''rownum'' column, like the ''base'' column, is auto-generated. The ''rownum'' column is available with a C++ build ([cpp] argument to parser-generator). See also [[Plug-in-process#wiki-Compile_options|compile options]].
+Virtual tables representing C++ collections or C multi-element data structures have an extra column, the ''rownum'' column. It indexes the position of an element inside a C++ collection or a C multi-element data structure. It can be projected in queries as usual and it can be selected using an equality constraint, e.g. ''WHERE rownum = 4'' selects the fourth element. The ''rownum'' column, like the ''base'' column, is auto-generated. The ''rownum'' column is available with a C++ build ([cpp] [[Plug-in-process|argument to parser-generator]]).
 
 == Updating virtual table definitions ==
 Users may update table definitions in the DSL then execute the generator, re-compile, and execute the application.
