@@ -105,8 +105,10 @@ The above information is taken from http://sqlite.org/datatype3.html where more 
 
 Concerning character arrays declare ''char'' arrays and pointers as ''TEXT'' and those that belong to the ''std::string'' class as ''STRING''.
 
+===== Unions =====
 PiCO QL also supports ''unions'' as defined in C, that is they can contain anything not just scalars. Users define in the DSL a column representing a union using the ''UNION'' datatype and provide a separate definition to describe the union contents. 
 
+<center><div id="Listing5">Listing 5: Union view definition</div></center>
 ```sql
             CREATE UNION VIEW weight (
                    CASE weight_mode
@@ -125,13 +127,13 @@ PiCO QL also supports ''unions'' as defined in C, that is they can contain anyth
             )$
 ```
 
-The [[https://github.com/mfragkoulis/PiCO_QL/blob/master/examples/CApp/pico_ql_dsl.sql DSL description]] of the CApp example case study contains a number of union representation definitions like the above mentioned.
+The [https://github.com/mfragkoulis/PiCO_QL/blob/master/examples/CApp/pico_ql_dsl.sql DSL description] of the CApp example case study contains a number of union view definitions like [[Relational-representation-and-querying-of-data-structures#wiki-Listing5|Listing 5]].
 SQL queries on unions are also available at the example's [https://github.com/mfragkoulis/PiCO_QL/blob/master/examples/CApp/pico_ql_test.c#L102 test query file].
 
 === Virtual table definitions ===
-Virtual table definitions ([[Relational-representation-and-querying-of-data-structures#wiki-Listing5|Listing 5]]) link an object-oriented data structure to its relational representation. They carry the virtual table’s name and information about the data structure it represents. Data structure information includes an identifier (''C NAME'') and a type (''C TYPE''); the identifier maps the application code data structure to its virtual table representation; the type must agree with the data structure’s programming language type. A virtual table definition always links to a struct view definition through the using struct view syntax.
+Virtual table definitions ([[Relational-representation-and-querying-of-data-structures#wiki-Listing6|Listing 6]]) link an object-oriented data structure to its relational representation. They carry the virtual table’s name and information about the data structure it represents. Data structure information includes an identifier (''C NAME'') and a type (''C TYPE''); the identifier maps the application code data structure to its virtual table representation; the type must agree with the data structure’s programming language type. A virtual table definition always links to a struct view definition through the using struct view syntax.
 
-<center><div id="Listing5">Listing 5: Virtual table definition</div></center>
+<center><div id="Listing6">Listing 6: Virtual table definition</div></center>
 ```sql
             CREATE VIRTUAL TABLE Account_VT 
             USING STRUCT VIEW Account_SV 
@@ -142,9 +144,9 @@ Virtual table definitions ([[Relational-representation-and-querying-of-data-stru
 If ''C TYPE'' is a C++ collection it has to follow the ''SGI ForwardContainer'' and ''ForwardIterator'' concept. If it is a C data structure, its traversal is user-driven as explained in [[Fast-track-roll-your-own-probes#wiki-Loop_variants|Loop variants]].
 
 == Mapping a relational query evaluation to the underlying object-oriented environment ==
-In PiCO QL, the relational representation of an object-oriented data structure (OODS) comprises one or more virtual tables. Each virtual table in the representation enables access to some part of OODS using path expressions (see [[Relational-representation-and-querying-of-data-structures#wiki-Listing6|Listing 6]]) for an example of the underlying auto-generated routines).
+In PiCO QL, the relational representation of an object-oriented data structure (OODS) comprises one or more virtual tables. Each virtual table in the representation enables access to some part of OODS using path expressions (see [[Relational-representation-and-querying-of-data-structures#wiki-Listing7|Listing 7]]) for an example of the underlying auto-generated routines).
 
-<center><div id="Listing6">Listing 6: Software structure of relational representation (auto-generated code)</div></center>
+<center><div id="Listing7">Listing 7: Software structure of relational representation (auto-generated code)</div></center>
 ```cpp
              int Account_VT_search(...) { 
                ...
@@ -161,7 +163,7 @@ In PiCO QL, the relational representation of an object-oriented data structure (
 
 For example, a container of PremiumAccount objects could be represented by rendering the ''is-a'' association between classes Account and PremiumAccount via a table per class mapping — recall [https://github.com/mfragkoulis/PiCO_QL/blob/master/doc/figure4b.pdf Figure 4(b)]; then the design would include two virtual tables, one for each class. The virtual table representing the Account type provides access to Account members and the virtual table representing the PremiumAccount type provides access to PremiumAccount members. Member access is provided by path expressions according to the DSL specification.
 
-<center><div id="Listing7">Listing 7: Join query — querying ''is-a'' and ''has-a'' associations</div></center>
+<center><div id="Listing8">Listing 8: Join query — querying ''is-a'' and ''has-a'' associations</div></center>
 ```sql
             SELECT ∗ FROM PremiumAccount_VT 
             JOIN Account_VT 
@@ -170,11 +172,11 @@ For example, a container of PremiumAccount objects could be represented by rende
             ON Customer_VT.base = Account_VT.customer_id;
 ```
 
-Tables may be combined in SQL queries by means of join operations (Listings [[Relational-representation-and-querying-of-data-structures#wiki-Listing7|7]], [[Relational-representation-and-querying-of-data-structures#wiki-Listing8|8]]). Object-oriented data structures may span arbitrary levels of nesting. Although the nested data structure may be represented as one or more autonomous virtual table(s) in the relational interface, access to it is available through a parent data structure only. The virtual table representing the nested data structure (NVT) can only be used in SQL queries combined with the virtual table representing a parent data structure (PVT). For instance, one cannot select a customer’s associated medical plan without first selecting the customer. In addition, a join has to take place to allow querying of NVTs. The join uses the column of the PVT that refers to the nested structure (similar to a foreign key) and a notional column of the NVT called the '''base''' column. Every referenced virtual table has a '''base''' column; it acts as an internal identifier. The join is not a relational join. It has the effect of a simple instantiation and, therefore, it has the cost of an assignment. The base column acts as the activation interface of an NVT and guarantees type-safety by checking that the NVT’s specification is appropriate for representing the nested data structure.
+Tables may be combined in SQL queries by means of join operations (Listings [[Relational-representation-and-querying-of-data-structures#wiki-Listing8|8]], [[Relational-representation-and-querying-of-data-structures#wiki-Listing9|9]]). Object-oriented data structures may span arbitrary levels of nesting. Although the nested data structure may be represented as one or more autonomous virtual table(s) in the relational interface, access to it is available through a parent data structure only. The virtual table representing the nested data structure (NVT) can only be used in SQL queries combined with the virtual table representing a parent data structure (PVT). For instance, one cannot select a customer’s associated medical plan without first selecting the customer. In addition, a join has to take place to allow querying of NVTs. The join uses the column of the PVT that refers to the nested structure (similar to a foreign key) and a notional column of the NVT called the '''base''' column. Every referenced virtual table has a '''base''' column; it acts as an internal identifier. The join is not a relational join. It has the effect of a simple instantiation and, therefore, it has the cost of an assignment. The base column acts as the activation interface of an NVT and guarantees type-safety by checking that the NVT’s specification is appropriate for representing the nested data structure.
 
 Providing relational views of object-oriented data using a relational query engine imposes one requirement to SQL queries. PVTs have to be specified before nvts in the from clause. This stems from the implementation of SQLite’s syntactic join evaluation and does not impose a limitation to query expressiveness.
 
-<center><div id="Listing8">Listing 8: Join query — querying polymorphic data structures</div></center>
+<center><div id="Listing9">Listing 9: Join query — querying polymorphic data structures</div></center>
 ```sql
             SELECT ∗ FROM Account_VT 
             JOIN PremiumAccount_VT 
@@ -183,9 +185,9 @@ Providing relational views of object-oriented data using a relational query engi
             ON SavingsAccount VT.base=Account VT.savingsaccount id;
 ```
 
-In addition to combining relational representations of associated data structures in an SQL query, joins may also be used to combine relational representations of unassociated data structures; this is the equivalent of a relational join. Say the bank regulator requested account information of specific bank customers by providing their full names. After incorporating the customer list in the system and creating its relational representation (IRSCitizen_VT) we could issue the query shown in [[Relational-representation-and-querying-of-data-structures#wiki-Listing9|Listing 9]].
+In addition to combining relational representations of associated data structures in an SQL query, joins may also be used to combine relational representations of unassociated data structures; this is the equivalent of a relational join. Say the bank regulator requested account information of specific bank customers by providing their full names. After incorporating the customer list in the system and creating its relational representation (IRSCitizen_VT) we could issue the query shown in [[Relational-representation-and-querying-of-data-structures#wiki-Listing10|Listing 10]].
 
-<center><div id="Listing9">Listing 9: Relational join query</div></center>
+<center><div id="Listing10">Listing 10: Relational join query</div></center>
 ```sql
             SELECT ∗ FROM Customer_VT, IRSCitizen_VT 
             WHERE Customer_VT.first_name = IRSCitizen_VT.first_name 
