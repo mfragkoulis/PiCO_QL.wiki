@@ -93,7 +93,7 @@ Although PiCO_QL does not use SQLIte3 for storing data, the VT create statements
 
 Generally, SQLite3 uses a dynamic type system. This means that a value type is associated with the value itself. Except for an INTEGER PRIMARY KEY, any other column can be used to store a value of any storage class.
 
-Hence, SQLite3 uses storage classes to categorise types of data and storage classes are slightly more general than datatypes. For instance, the INTEGER storage class includes six different integer datatypes of different lengths. This favors disk efficiency. When the data are brought into memory, they are converted to the most general datatype. Consequently, for the most part the terms _storage class_ and _datatype_ can be used interchangeably.
+Hence, SQLite3 uses storage classes to categorise types of data and storage classes are slightly more general than datatypes. For instance, the INTEGER storage class includes six different integer datatypes of different lengths. For the most part the terms _storage class_ and _datatype_ can be used interchangeably.
 
 SQLite3's storage classes include:
 * NULL. The value is a NULL value.
@@ -103,7 +103,30 @@ SQLite3's storage classes include:
 * BLOB. The value is a blob of data, stored exactly as it was input.
 The above information is taken from http://sqlite.org/datatype3.html where more information about SQLite3's datatypes can be retrieved.
 
-An advice concerning character arrays is to declare all as ''TEXT'' but those that belong to the ''std::string'' class. The latter can be defined as ''STRING''.
+Concerning character arrays declare ''char'' arrays and pointers as ''TEXT'' and those that belong to the ''std::string'' class as ''STRING''.
+
+PiCO QL also supports ''unions'' as defined in C, that is they can contain anything not just scalars. Users define in the DSL a column representing a union using the ''UNION'' datatype and provide a separate definition to describe the union contents. 
+
+```sql
+            CREATE UNION VIEW weight (
+                   CASE weight_mode
+                   WHEN 0 THEN name TEXT FROM name
+                   WHEN 1 THEN kg DOUBLE FROM kg
+                   WHEN 2 THEN gr INT FROM gr
+                   WHEN 3 THEN FOREIGN KEY(goldEquivalent_id) 
+                   	    FROM g_weight REFERENCES GoldEquivalent
+            )$
+
+            CREATE STRUCT VIEW Money (
+                   name TEXT FROM name,
+                   price_mode INT FROM price_mode,
+                   weight_mode INT FROM weight_mode,
+                   weight UNION FROM wgt
+            )$
+```
+
+The [[https://github.com/mfragkoulis/PiCO_QL/blob/master/examples/CApp/pico_ql_dsl.sql DSL description]] of the CApp example case study contains a number of union representation definitions like the above mentioned.
+SQL queries on unions are also available at the example's [https://github.com/mfragkoulis/PiCO_QL/blob/master/examples/CApp/pico_ql_test.c#L102 test query file].
 
 === Virtual table definitions ===
 Virtual table definitions ([[Relational-representation-and-querying-of-data-structures#wiki-Listing5|Listing 5]]) link an object-oriented data structure to its relational representation. They carry the virtual table’s name and information about the data structure it represents. Data structure information includes an identifier (''C NAME'') and a type (''C TYPE''); the identifier maps the application code data structure to its virtual table representation; the type must agree with the data structure’s programming language type. A virtual table definition always links to a struct view definition through the using struct view syntax.
