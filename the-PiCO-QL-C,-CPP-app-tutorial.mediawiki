@@ -1,3 +1,5 @@
+* [Dirty start]: 8 minute screencast
+
 * [[Quickstart]] tutorial
 
 * [[Relational representation and querying of data structures]]
