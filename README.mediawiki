@@ -29,7 +29,7 @@ network, namespaces, devices, busses etc. Support is
 extensible to include more data structures. See
 [https://github.com/mfragkoulis/PiCO_QL/wiki/Fast-track-roll-your-own-probes
 Fast track roll your own probes] tutorial in the
-[https://github.com/mfragkoulis/PiCO_QL/wiki/the-PiCO-QL-Linux-kernel-module-tutorial
+[https://github.com/mfragkoulis/PiCO_QL/wiki/the-PiCO-QL-Linux-kernel-module-tutorial 
 PiCO QL LKM wiki].
 
 PLATFORMS
@@ -89,7 +89,7 @@ can be executed effortlessly (provided the
 dependencies are installed in one's system)
 by executing ''test_all.sh'' located in ''examples/'' or
 from within the worked example directories
-(Bank_App, Chess, VRP) by executing the ''test.sh'':
+(Bank_App, Chess, VRP) by executing the ''test.sh'' that is:
 
         ruby generator.rb pico_ql_dsl.sql [debug] [kernel] [C] [no_mem_mgt] [concept_check]
 
