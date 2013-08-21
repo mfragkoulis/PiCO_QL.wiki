@@ -68,23 +68,22 @@ DEPENDENCIES
    representation of the underlying data model.
 
 * [http://swill.sourceforge.net SWILL]
-   Once plugged in an application, PiCO QL opens a
-   separate thread and uses the SWILL library to
+   Once plugged in an application, PiCO QL uses the same 
+   or a separate thread and utilises the SWILL library to
    present a local server with a web-like, user
    friendly query interface. In case of the kernel
    configuration this interface wraps the /proc interface.
 
 * [http://www.boost.org Boost]
-   For C++ the library accepts any container modelled by the
-   ForwardContainer and ForwardIterator concepts.
-   To ensure this is the case,
-   the library carries out a concept-check (compile-time
-   check) as implemented by Boost.
+   For C++ the library accepts any container iterable
+   in some fashion and provides concept checks (compile-time),
+   implemented by Boost, for containers modelled 
+   after the ForwardContainer and ForwardIterator concepts
 
 PiCO QL PACKAGE STRUCTURE
 
 * At the ''examples/'' directory, users can browse:
-Three implemented userspace application example scenarios which
+Several implemented userspace application example scenarios which
 can be executed effortlessly (provided the
 dependencies are installed in one's system)
 by executing ''test_all.sh'' located in ''examples/'' or
@@ -101,7 +100,6 @@ configuration options]
         ./<executable>
 
 * At the ''bin/'' directory reside image files that PiCO QL uses.
-
 
 * At the ''doc/'' directory there is the BNF of the DSL that grounds the user description syntax and the wiki pages.
 
