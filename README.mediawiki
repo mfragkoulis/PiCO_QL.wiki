@@ -84,7 +84,7 @@ DEPENDENCIES
 PiCO QL PACKAGE STRUCTURE
 
 * At the ''examples/'' directory, users can browse:
-Three implemented example scenarios which
+Three implemented userspace application example scenarios which
 can be executed effortlessly (provided the
 dependencies are installed in one's system)
 by executing ''test_all.sh'' located in ''examples/'' or
@@ -94,6 +94,7 @@ from within the worked example directories
         ruby generator.rb pico_ql_dsl.sql [debug] [kernel] [C] [no_mem_mgt] [concept_check]
 
         make
+with various [configuration options]
 
         ./<executable>
 
