@@ -94,7 +94,9 @@ from within the worked example directories
         ruby generator.rb pico_ql_dsl.sql [debug] [kernel] [C] [no_mem_mgt] [concept_check]
 
         make
-with various [configuration options]
+with various 
+[https://github.com/mfragkoulis/PiCO_QL/wiki/Plug-in-process#compile-options 
+configuration options]
 
         ./<executable>
 
