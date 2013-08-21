@@ -90,6 +90,8 @@ by executing ''test_all.sh'' located in ''examples/'' or
 from within the worked example directories by executing the 
 ''test.sh'' that is:
 
+        cd examples/<worked-example-dir>/
+
         ruby generator.rb pico_ql_dsl.sql [debug] [kernel] [C] [no_mem_mgt] [concept_check]
 
         make
