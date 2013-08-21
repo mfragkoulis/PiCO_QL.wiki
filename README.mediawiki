@@ -1,0 +1,117 @@
+PiCO QL is a C/C++ plug-in library that sets up an
+SQL SELECT interface over C/C++ data structures.
+
+For C++ applications, PiCO QL supports querying of
+containers compatible with the C++ SGI
+[http://www.sgi.com/tech/stl/ForwardContainer.html forward container]
+and [http://www.sgi.com/tech/stl/ForwardIterator.html forward iterator]
+concept. The container classes of the STL consist a prime
+example of such. PiCO QL provides concept checks to
+verify that containers follow the above concepts.
+It also supports querying of custom containers (using the
+[https://github.com/mfragkoulis/PiCO_QL/wiki/Fast-track-roll-your-own-probes#wiki-Loop_variants
+USING LOOP] directive) and mere objects.
+
+For C applications, PiCO QL supports querying of data
+structures like arrays and linked lists (see ''examples/CApp'')
+but also any other data structure for which users
+will provide a loop variant (using the
+[https://github.com/mfragkoulis/PiCO_QL/wiki/Fast-track-roll-your-own-probes#wiki-Loop_variants
+USING LOOP] directive). It also supports querying of mere structs.
+
+PiCO QL is also configurable as a loadable Linux kernel module.
+It provides both a ''/proc'' and a
+high-level web interface to be able to issue SQL queries
+against kernel data structures. Currently PiCO QL supports
+data structures modelling processes (such as the linked
+list of processes) , files, virtual memory, file system,
+network, namespaces, devices, busses etc. Support is
+extensible to include more data structures. See
+[https://github.com/mfragkoulis/PiCO_QL/wiki/Fast-track-roll-your-own-probes
+Fast track roll your own probes] tutorial in the
+[https://github.com/mfragkoulis/PiCO_QL/wiki/the-PiCO-QL-Linux-kernel-module-tutorial
+PiCO QL LKM wiki].
+
+PLATFORMS
+
+   Userspace:
+     Tested under Mac OS X 10.6.7-8 and Linux 2.6.
+   Kernel:
+     Testing in progress:
+     Distributions: Fedora, Debian, Ubuntu
+     Kernel versions: 2.6.32 and beyond.
+
+TESTING
+
+   Userspace:
+     Commits are verified against test cases
+     (see examples/test_all.sh) and Valgrind (installed in
+     Linux 2.6).
+   Kernel:
+     Commits are verified against an array of SQL
+     queries (see src/Linux-kernel-mod/server/picoQL-auto-test.sh).
+     The list of queries is constantly growing (picoQL-tests.sql
+     in the same catalogue).
+
+
+
+DEPENDENCIES
+
+* [http://www.ruby-lang.org/en Ruby]
+   Part of the library's source code (the
+   parser/code generator) is written in Ruby.
+
+* [http://www.sqlite.org SQLite3]
+   While PiCO QL does not use a database or other store
+   to copy and/or store data, it uses the virtual
+   table (VT) mechanism of Sqlite3 to provide a relational
+   representation of the underlying data model.
+
+* [http://swill.sourceforge.net SWILL]
+   Once plugged in an application, PiCO QL opens a
+   separate thread and uses the SWILL library to
+   present a local server with a web-like, user
+   friendly query interface. In case of the kernel
+   configuration this interface wraps the /proc interface.
+
+* [http://www.boost.org Boost]
+   For C++ the library accepts any container modelled by the
+   ForwardContainer and ForwardIterator concepts.
+   To ensure this is the case,
+   the library carries out a concept-check (compile-time
+   check) as implemented by Boost.
+
+PiCO QL PACKAGE STRUCTURE
+
+* At the ''examples/'' directory, users can browse:
+Three implemented example scenarios which
+can be executed effortlessly (provided the
+dependencies are installed in one's system)
+by executing test_all.sh located in ''examples/'' or
+from within the worked example directories
+(Bank_App, Chess, VRP) by executing the ''test.sh'':
+
+```bash
+        ruby generator.rb pico_ql_dsl.sql [debug] [kernel] [C] [no_mem_mgt] [concept_check]
+```
+
+```bash
+        make
+```
+
+with various options listed in the Wiki pages
+
+
+```bash
+        ./<executable>
+```
+
+* At the ''bin/'' directory reside image files that PiCO QL uses.
+
+
+* At the ''doc/'' directory there is the BNF of the DSL
+that grounds the user description syntax and the wiki
+pages.
+
+* At ''src/'' directory, the library's source code is
+found.
