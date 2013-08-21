@@ -9,14 +9,14 @@ concept. The container classes of the STL consist a prime
 example of such. PiCO QL provides concept checks to
 verify that containers follow the above concepts.
 It also supports querying of custom containers (using the
-[https://github.com/mfragkoulis/PiCO_QL/wiki/Fast-track-roll-your-own-probes#wiki-Loop_variants
+[https://github.com/mfragkoulis/PiCO_QL/wiki/Fast-track-roll-your-own-probes#wiki-Loop_variants 
 USING LOOP] directive) and mere objects.
 
 For C applications, PiCO QL supports querying of data
 structures like arrays and linked lists (see ''examples/CApp'')
 but also any other data structure for which users
 will provide a loop variant (using the
-[https://github.com/mfragkoulis/PiCO_QL/wiki/Fast-track-roll-your-own-probes#wiki-Loop_variants
+[https://github.com/mfragkoulis/PiCO_QL/wiki/Fast-track-roll-your-own-probes#wiki-Loop_variants 
 USING LOOP] directive). It also supports querying of mere structs.
 
 PiCO QL is also configurable as a loadable Linux kernel module.
