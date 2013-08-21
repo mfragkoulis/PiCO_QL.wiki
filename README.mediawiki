@@ -109,9 +109,7 @@ with various options listed in the Wiki pages
 * At the ''bin/'' directory reside image files that PiCO QL uses.
 
 
-* At the ''doc/'' directory there is the BNF of the DSL
-that grounds the user description syntax and the wiki
-pages.
+* At the ''doc/'' directory there is the BNF of the DSL 
+that grounds the user description syntax and the wiki pages.
 
-* At ''src/'' directory, the library's source code is
-found.
+* At ''src/'' directory, the library's source code is found.
