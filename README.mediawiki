@@ -87,29 +87,19 @@ PiCO QL PACKAGE STRUCTURE
 Three implemented example scenarios which
 can be executed effortlessly (provided the
 dependencies are installed in one's system)
-by executing test_all.sh located in ''examples/'' or
+by executing ''test_all.sh'' located in ''examples/'' or
 from within the worked example directories
 (Bank_App, Chess, VRP) by executing the ''test.sh'':
 
-```bash
         ruby generator.rb pico_ql_dsl.sql [debug] [kernel] [C] [no_mem_mgt] [concept_check]
-```
 
-```bash
         make
-```
 
-with various options listed in the Wiki pages
-
-
-```bash
         ./<executable>
-```
 
 * At the ''bin/'' directory reside image files that PiCO QL uses.
 
 
-* At the ''doc/'' directory there is the BNF of the DSL 
-that grounds the user description syntax and the wiki pages.
+* At the ''doc/'' directory there is the BNF of the DSL that grounds the user description syntax and the wiki pages.
 
 * At ''src/'' directory, the library's source code is found.
