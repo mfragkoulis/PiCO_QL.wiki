@@ -40,10 +40,10 @@ PLATFORMS
      Tested under Mac OS X 10.6.7-8 and Linux 2.6.
    Kernel:
      Tested on:
-     Architectures: x86_64, amd64
-     Distributions - kernels: Fedora 18 - 3.6.9, 
-                              Debian 7.1 - 3.2.0, 
-                              Ubuntu server 10.04 - 2.6.32
+       Architectures: x86_64, amd64
+       Distributions - kernels: Fedora 18 - 3.6.9, 
+                                Debian 7.1 - 3.2.0, 
+                                Ubuntu server 10.04 - 2.6.32
 
 TESTING
 
@@ -52,10 +52,8 @@ TESTING
      (see examples/test_all.sh) and Valgrind (installed in
      Debian GNU/Linux 6.0.7 - kernel 2.6.32).
    Kernel:
-     Commits are verified against an array of SQL
-     queries (see src/Linux-kernel-mod/server/picoQL-auto-test.sh).
-     The list of queries is constantly growing (picoQL-tests.sql
-     in the same catalogue).
+     Commits are verified against an array of [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/picoQL-tests.sql SQL queries] by executing a [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/picoQL-tests.sql script].
+     The list of queries is constantly growing.
 
 
 
