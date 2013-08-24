@@ -49,8 +49,8 @@ TESTING
 
 * Userspace: Commits are verified against: 
 ** [https://github.com/mfragkoulis/PiCO_QL/blob/master/examples test cases] by executing a [https://github.com/mfragkoulis/PiCO_QL/blob/master/examples/test_all.sh script].
-** Valgrind (installed in Debian GNU/Linux 6.0.7 - kernel 2.6.32).
-* Kernel: Commits are verified against an array of [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/picoQL-tests.sql SQL queries] by executing a [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/picoQL-tests.sql script].
+** [http://valgrind.org/ Valgrind] (installed in Debian GNU/Linux 6.0.7 - kernel 2.6.32).
+* Kernel: Commits are verified against an array of [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/picoQL-tests.sql SQL queries] by executing a [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/picoQL-auto-test.sh script].
 
 
 DEPENDENCIES
