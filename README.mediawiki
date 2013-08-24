@@ -47,14 +47,10 @@ PLATFORMS
 
 TESTING
 
-   Userspace:
-     Commits are verified against test cases
-     (see examples/test_all.sh) and Valgrind (installed in
-     Debian GNU/Linux 6.0.7 - kernel 2.6.32).
-   Kernel:
-     Commits are verified against an array of [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/picoQL-tests.sql SQL queries] by executing a [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/picoQL-tests.sql script].
-     The list of queries is constantly growing.
-
+* Userspace: Commits are verified against: 
+** test cases (see examples/test_all.sh)
+** Valgrind (installed in Debian GNU/Linux 6.0.7 - kernel 2.6.32).
+* Kernel: Commits are verified against an array of [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/picoQL-tests.sql SQL queries] by executing a [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/picoQL-tests.sql script].
 
 
 DEPENDENCIES
