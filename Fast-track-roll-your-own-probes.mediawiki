@@ -35,7 +35,7 @@ To provide this information for the list of processes we would write:
               USING STRUCT VIEW Process_SV
               WITH REGISTERED C NAME processes
               WITH REGISTERED C TYPE struct task_struct *
-              USING LOOP list_for_each_entry_rcu(iter, &base->tasks, tasks)
+              USING LOOP list_for_each_entry_rcu(tuple_iter, &base->tasks, tasks)
 ```
 5. All virtual table descriptions (struct view definitions) and virtual table definitions are located in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_dsl.sql pico_ql_dsl.sql]. All '''pico_ql_register()''' calls are located in [https://github.com/mfragkoulis/PiCO_QL/blob/master/src/Linux-kernel-mod/server/pico_ql_procfs.c#L187 pico_ql_procfs.c:init_sqlite3()]. These are the places of interest for creating probes as described in this section. As an exercise try to add a column to the process virtual table ('''Process_VT'''), which is already represented. Then you can re-compile the module to include the newly-added column and load the module to use the column in SQL queries. [[Fast-track-installation-and-usage-instructions#top|Usage instructions]] available.
 
@@ -103,7 +103,7 @@ makes use of a Linux kernel built-in macro for traversing linked lists.
               USING STRUCT VIEW Process_SV
               WITH REGISTERED C NAME processes
               WITH REGISTERED C TYPE struct task_struct *
-              USING LOOP list_for_each_entry_rcu(iter, &base->tasks, tasks)
+              USING LOOP list_for_each_entry_rcu(tuple_iter, &base->tasks, tasks)
 ```
 
 If such a mechanism does not exist, user defined macros in a specific place of the DSL description reserved for C declarations may customize the loop variant by means of iterator methods ('''declare''', '''begin''', '''end''', '''advance''') as in the following example. The DSL parser will substitute references to '''base''', which abstracts the data structure instantiation, with an appropriate variable instance. References to '''iter''' are reserved and denote the iterator.
@@ -117,10 +117,10 @@ If such a mechanism does not exist, user defined macros in a specific place of t
               USING STRUCT VIEW File_SV 
               WITH REGISTERED C TYPE struct fdtable:struct file* 
               USING LOOP for (
-                 EFile_VT_begin(iter, base->fd, (bit = find_first_bit(
+                 EFile_VT_begin(tuple_iter, base->fd, (bit = find_first_bit(
                     (unsigned long *)base->open_fds, base->max_fds))); 
                  bit < base->max_fds; 
-                 EFile_VT_advance(iter, base->fd, (bit = find_next_bit( 
+                 EFile_VT_advance(tuple_iter, base->fd, (bit = find_next_bit( 
                     (unsigned long *)base->open_fds, base->max_fds, bit + 1)))
 ```
 
