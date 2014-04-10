@@ -1,5 +1,7 @@
 == Safety ==
 
+Incorrect locking in virtual tables and kernel corruption can result in erroneous values in PiCO QL queries. To provide some protection against kernel bugs and incorrect locking, PiCO QL checks pointers with virt addr valid() kernel function before they are dereferenced to ensure they fall within some mapped range of page areas. Caught invalid pointers show up in the result set as INVALID P. However, the kernel can still corrupt PiCO QL via e.g. mapped but incorrect pointers.
+
 == Consistency ==
 
 A PiCO QL query extracts a view of a subset of the kernel’s state as reflected by the data structures referenced in the query. Synchronized access to the referenced data structures is required to obtain this view and the view’s quality depends on it.
