@@ -129,25 +129,25 @@ PiCO QL can instrument operating system performance counters like any other kern
 
 ```sql
                  CREATE STRUCT VIEW TcpStat_SV (
-                 RtoAlgorithm BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_RTOALGORITHM),
-                 RtoMin BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_RTOMIN),
-                 RtoMax BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_RTOMAX),
-                 MaxConn BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_MAXCONN),
-                 ActiveOpens BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_ACTIVEOPENS),
-                 PassiveOpens BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_PASSIVEOPENS),
-                 AttemptFails BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_ATTEMPTFAILS),
-                 EstabResets BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_ESTABRESETS),
-                 CurrEstab BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_CURRESTAB),
-                 InSegs BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_INSEGS),
-                 OutSegs BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_OUTSEGS),
-                 RetransSegs BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_RETRANSSEGS),
-                 InErrs BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_INERRS),
-                 OutRsts BIGINT FROM snmp_fold_field((void __percpu **) this.mibs, TCP_MIB_OUTRSTS)
+                 RtoAlgorithm BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_RTOALGORITHM),
+                 RtoMin BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_RTOMIN),
+                 RtoMax BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_RTOMAX),
+                 MaxConn BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_MAXCONN),
+                 ActiveOpens BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_ACTIVEOPENS),
+                 PassiveOpens BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_PASSIVEOPENS),
+                 AttemptFails BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_ATTEMPTFAILS),
+                 EstabResets BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_ESTABRESETS),
+                 CurrEstab BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_CURRESTAB),
+                 InSegs BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_INSEGS),
+                 OutSegs BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_OUTSEGS),
+                 RetransSegs BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_RETRANSSEGS),
+                 InErrs BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_INERRS),
+                 OutRsts BIGINT FROM snmp_fold_field((void __percpu **) tuple_iter.mibs, TCP_MIB_OUTRSTS)
               )
 ```
 
 Consequently, performance counters are computed within '''snmp_fold_field()''' by supplying the array of counters and the offset of the specific counter in the array. A number of notes follow.
-* Column access paths (what follows after the '''FROM''' clause) can take functions; the other way around is not always true, that is not all functions can sit in access paths. An example concerns functions that take as argument an instance except for the column's represented instance.
-* Function column access paths, where the column's represented instance is provided as an argument to the function, require tapping the overall access path. Remember a column's access path is a relative construct; it is meaningful only when the root access path is attached to it. For this reason, we employ the '''this''' magic word, used in many programming languages with similar semantics, to denote where the root access path should attach.
-* Except for '''this''', the access path remains as is. By introducing a cast before the '''this''' we can cast the complete access path to a preferred type.
+* Column access paths (what follows after the '''FROM''' clause) can take functions.
+* '''tuple_iter'''is a DSL keyword that denotes the tuple's iterator.
+* '''tuple_iter'''is implied when it should be placed at the beginning of the access path.
 * Since kernel modules have access to the kernel's definitions we can even use the kernel's meaningful macros for expressing the offsets.
