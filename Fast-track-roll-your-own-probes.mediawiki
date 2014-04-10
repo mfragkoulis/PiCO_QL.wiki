@@ -148,6 +148,6 @@ PiCO QL can instrument operating system performance counters like any other kern
 
 Consequently, performance counters are computed within '''snmp_fold_field()''' by supplying the array of counters and the offset of the specific counter in the array. A number of notes follow.
 * Column access paths (what follows after the '''FROM''' clause) can take functions.
-* '''tuple_iter'''is a DSL keyword that denotes the tuple's iterator.
-* '''tuple_iter'''is implied when it should be placed at the beginning of the access path.
+* '''tuple_iter''' is a DSL keyword that denotes the tuple's iterator.
+* '''tuple_iter''' is implied when it should be placed at the beginning of the access path.
 * Since kernel modules have access to the kernel's definitions we can even use the kernel's meaningful macros for expressing the offsets.
