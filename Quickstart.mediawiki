@@ -77,9 +77,9 @@ the required definitions would be the following:
             2            CXXFLAGS+=-DPICO_QL_JOIN_THREADS
             3            CFLAGS+=-DPICO_QL_JOIN_THREADS
             4            endif
-            5            OBJ=main.o Car.o pico_ql_search.o pico_ql_vt.o pico_ql_interface.o pico_ql_search_helper.o pico_ql_test.o
+            5            OBJ=main.o Car.o pico_ql_search.o pico_ql_vt.o pico_ql_interface.o pico_ql_search_helper.o pico_ql_test.o sqlite3.o
             6            executable: $(OBJ)
-            7                    $(CXX) -lswill -lsqlite3 $(CXXFLAGS) $(OBJ) -o $@
+            7                    $(CXX) -lswill $(CXXFLAGS) $(OBJ) -o $@
             8            main.o: main.cpp Car.h pico_ql_search.h
             9            Car.o: Car.cpp Car.h
            10            pico_ql_search.o: pico_ql_search.cpp pico_ql_search.h pico_ql_interface.h pico_ql_search_helper.h
@@ -87,6 +87,7 @@ the required definitions would be the following:
            12            pico_ql_interface.o: pico_ql_interface.c pico_ql_interface.h pico_ql_vt.h pico_ql_test.h
            13            pico_ql_search_helper.o: pico_ql_search_helper.cpp pico_ql_search_helper.h pico_ql_search.h
            14            pico_ql_test.o: pico_ql_test.c pico_ql_test.h
+           15            sqlite3.o: sqlite3.c sqlite3.h
 ```
 
 8. Compile with:
