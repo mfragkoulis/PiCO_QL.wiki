@@ -69,7 +69,7 @@ the required definitions would be the following:
 ```
 
 7. The generated file pico_ql_makefile.append is a guideline for modifying your application's makefile to compile with the PiCO QL library. There are three actions that need to be settled (shortened example follows).
-* Copy the targets and dependencies for the library's source code files from ''pico_ql_makefile.append'' to your application's makefile (the first four and the last five lines in the example below).
+* Copy the targets and dependencies for the library's source code files from ''pico_ql_makefile.append'' to your application's makefile (the first four and the last six lines in the example below).
 * Embed the dependencies and recipe aimed for the linker from ''pico_ql_makefile.append'' to your application's makefile (lines 5-7 in the example below).
 * Include ''pico_ql_search.h'' in the dependencies of the makefile target(s) whose corresponding source code file(s) register a data structure with PiCO QL and/or start the PiCO QL library (see the eighth line in the example below).
 ```bash
