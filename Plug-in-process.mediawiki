@@ -28,16 +28,14 @@ Application source code files containing the above two calls should include the 
 
 
 == Compile options ==
-The flags PICO_QL_DEBUG, PICO_QL_TEST, PICO_QL_SINGLE_THREADED, PICO_QL_JOIN_THREADS, PICO_QL_HANDLE_TEXT_ARRAY and PICO_QL_HANDLE_POLYMORPHISM configure the source code. 
+The flags PICO_QL_DEBUG, PICO_QL_TEST, PICO_QL_SINGLE_THREADED, PICO_QL_HANDLE_TEXT_ARRAY and PICO_QL_HANDLE_POLYMORPHISM configure the source code. 
 
 * PICO_QL_DEBUG corresponds to debug switches all over the C/C++ source code.
 
 * PICO_QL_TEST option switches to test mode. Instead of starting the SWILL web interface, PICO QL executes the test queries it finds in ''pico_ql_test.c''. Accordingly, it writes the results in a file called ''pico_ql_test_current.txt'' and calls a small, simple script (pico_ql_diff_test.sh) which compares the latter with ''pico_ql_test_success.txt''.
 
-* PICO_QL_SINGLE_THREADED starts the library in the same thread as the application.
+* PICO_QL_SINGLE_THREADED starts the library in the same thread as the application. The default is a multi thread configuration where the library starts in a separate thread from the application's. If PICO_QL_SINGLE_THREADED is not defined users need to take care of the termination of PICO QL's thread with pthread_join() and provide synchronised access to the data structures accessed by both the application and PICO QL.
 
-* PICO_QL_JOIN_THREADS starts the library in a separate thread from the application's. Either the previous or this compile option has to be defined otherwise the PiCO QL library won't start.
-
-* PICO_QL_HANDLE_TEXT_ARRAY forces the use of a dynamic ''<nowiki> vector<string*> </nowiki>'' to hold char array return values of methods. This is useful in case of virtual methods that write to the same or neighboring memory locations their return value and the columns that represent them coexist in a SELECT clause. Since SQLite collects each column's value and presents them when the whole row is complete, the return values of the virtual methods are messed up when SQLite uses the pointer to the character array provided to it.
+* PICO_QL_HANDLE_TEXT_ARRAY forces the use of a dynamic ''<nowiki> vector<string*> </nowiki>'' to hold char array return values of methods. This is useful in case of virtual methods that write to the same or neighboring memory locations their return value and the columns that represent them coexist in a SELECT clause. Since SQLite collects each column's value and presents them when the whole row is complete, the return values of the virtual methods are messed up when SQLite uses the pointer to the character array provided to it. Please see [[Relational-representation-and-querying-of-data-structures#wiki-DSL_syntax|PiCO QL DSL]] on PiCO QL's support for synchronised access to data structures.
 
 * PICO_QL_HANDLE_POLYMORPHISM drives dynamic type checks to ensure the safe querying of polymorphic data structures.
