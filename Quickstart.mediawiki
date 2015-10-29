@@ -73,9 +73,9 @@ the required definitions would be the following:
 * Embed the dependencies and recipe aimed for the linker from ''pico_ql_makefile.append'' to your application's makefile (lines 5-7 in the example below).
 * Include ''pico_ql_search.h'' in the dependencies of the makefile target(s) whose corresponding source code file(s) register a data structure with PiCO QL and/or start the PiCO QL library (see the eighth line in the example below).
 ```bash
-            1            ifdef PICO_QL_JOIN_THREADS
-            2            CXXFLAGS+=-DPICO_QL_JOIN_THREADS
-            3            CFLAGS+=-DPICO_QL_JOIN_THREADS
+            1            ifdef PICO_QL_SINGLE_THREADED
+            2            CXXFLAGS+=-DPICO_QL_SINGLE_THREADED
+            3            CFLAGS+=-DPICO_QL_SINGLE_THREADED
             4            endif
             5            OBJ=main.o Car.o pico_ql_search.o pico_ql_vt.o pico_ql_interface.o pico_ql_search_helper.o pico_ql_test.o sqlite3.o
             6            executable: $(OBJ)
@@ -92,7 +92,7 @@ the required definitions would be the following:
 
 8. Compile with:
 ```bash
-                        make PICO_QL_JOIN_THREADS=1 
+                        make PICO_QL_SINGLE_THREADED=1
 ```
 For a complete list see [[Plug-in-process#wiki-Compile_options|Compile options]]. 
 
