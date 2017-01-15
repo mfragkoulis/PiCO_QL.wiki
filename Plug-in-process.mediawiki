@@ -13,7 +13,8 @@ The option ''debug'' prints debug information.
 Users can register data structures with PiCO QL by calling:
 
 ```cpp
-            void pico_ql_register(void *data_structure, const char *ds_name) 
+            void register_data(void *data_structure, const char *ds_name)         # C++ 
+            void pico_ql_register_data(void *data_structure, const char *ds_name) # C
 ```
 
 Each data structure will be represented as one or more virtual table. '''void *data_structure''' is a pointer to a described C/C++ data structure and '''const char *ds_name''' is a name for the data structure that has to agree with the C NAME used in the DSL description (WITH REGISTERED C NAME '''ds_name''').
@@ -21,7 +22,8 @@ Each data structure will be represented as one or more virtual table. '''void *d
 The library is initiated with a call to:
 
 ```cpp
-            int pico_ql_serve();   
+            int init(char **db_pragmas, int argc, int port, pthread_t *t);         # C++ 
+            int pico_ql_init(char **db_pragmas, int argc, int port, pthread_t *t); # C   
 ```
 
 Application source code files containing the above two calls should include the ''pico_ql_search.h'' header file. [https://github.com/mfragkoulis/PiCO_QL/blob/master/doc/figure6.pdf Figure 6] presents the plug-in process.
